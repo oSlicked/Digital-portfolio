@@ -217,7 +217,7 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
   <div class="cats" id="cats"></div>
   <h2>What is left</h2>
   <div class="card" id="left"></div>
-  <div class="note" style="padding-top:10px">Max levels are TH19 as of December 2026. New levels in the new year get added when you send them. EST means that level's cost was estimated.</div>
+  <div class="note" style="padding-top:10px">Max levels are TH19 from Supercell's Nov 16 release notes. New levels in the new year get added when you send them. EST means that level's cost was estimated.</div>
 </section>
 
 <!-- MORE -->
@@ -281,16 +281,16 @@ const two=(l,a,b)=>({[l-1]:a,[l]:b});
 
 /* Defenses (guardians and huts count here) */
 def(1000012,'Air Defense','def',17,two(17,[11.5,'g',22.5e6],[14,'g',28.5e6]));
-def(1000027,'Inferno Tower','def',13,two(13,[12.5,'g',24.5e6],[15,'g',29.5e6]));
-def(1000077,'Monolith','def',6,two(6,[13.5,'d',450e3],[16,'d',510e3]));
-def(1000102,'Super Wizard Tower','def',3,two(3,[13,'g',27.5e6],[15.5,'g',31e6]));
-def(1000089,'Firespitter','def',4,two(4,[13,'g',26.5e6],[15.5,'g',31e6]));
-def(1000086,'Revenge Tower','def',3,two(3,[13,'d',430e3],[15.5,'d',490e3]));
+def(1000027,'Inferno Tower','def',12,{12:[12.5,'g',24.5e6]});
+def(1000077,'Monolith','def',5,{5:[13.5,'d',450e3]});
+def(1000102,'Super Wizard Tower','def',2,{2:[13,'g',27.5e6]});
+def(1000089,'Firespitter','def',3,{3:[13,'g',26.5e6]});
+def(1000086,'Revenge Tower','def',2,{2:[13,'d',430e3]});
 def(1000084,'Multi-Archer Tower','def',5,two(5,[12.5,'g',24.5e6],[14.5,'g',29e6]));
 def(1000085,'Ricochet Cannon','def',5,two(5,[12.5,'g',24e6],[14,'g',28e6]));
-def(1000013,'Mortar','def',19,two(19,[11,'g',21e6],[14,'g',27e6]));
+def(1000013,'Mortar','def',18,{18:[11,'g',21e6]});
 def(1000019,'Hidden Tesla','def',18,two(18,[11,'g',21.5e6],[14,'g',27.5e6]));
-def(1000032,'Bomb Tower','def',14,two(14,[11.5,'g',22e6],[14.5,'g',27.5e6]));
+def(1000032,'Bomb Tower','def',13,{13:[11.5,'g',22e6]});
 def(1000107,'Spiky Tower','def',2,two(2,[15,'d',500e3],[15.5,'d',510e3]));
 def(1000108,'Firecracker Tower','def',2,two(2,[14.5,'g',31e6],[15,'g',32e6]));
 def(1000021,'X-Bow','def',14,two(14,[12,'g',23.5e6],[14,'g',28e6]));
@@ -304,13 +304,13 @@ def(107000000,'Longshot','def',5,{2:[6,'g',14e6],3:[7,'g',16e6],4:[8,'g',18e6],5
 def(1000015,"Builder's Hut",'def',9,two(9,[11.5,'g',21e6],[14,'g',26e6]));
 
 /* Traps */
-def(12000020,'Giga Bomb','trap',5,two(5,[9,'g',15e6],[11,'g',19e6]));
-def(12000002,'Giant Bomb','trap',13,two(13,[8.5,'g',14e6],[10.5,'g',18.5e6]));
-def(12000006,'Seeking Air Mine','trap',9,two(9,[8.5,'g',14e6],[10.5,'g',18.5e6]));
+def(12000020,'Giga Bomb','trap',4,{4:[9,'g',15e6]});
+def(12000002,'Giant Bomb','trap',12,{12:[8.5,'g',14e6]});
+def(12000006,'Seeking Air Mine','trap',8,{8:[8.5,'g',14e6]});
 def(12000005,'Air Bomb','trap',14,two(14,[7.5,'g',13.5e6],[8.5,'g',17.5e6]));
 def(12000001,'Spring Trap','trap',14,two(14,[6,'g',12.5e6],[8,'g',17e6]));
 def(12000008,'Skeleton Trap','trap',6,two(6,[7,'g',13e6],[9,'g',18e6]));
-def(12000000,'Bomb','trap',15,two(15,[6.5,'g',12e6],[8,'g',16e6]));
+def(12000000,'Bomb','trap',14,{14:[6.5,'g',12e6]});
 def(12000016,'Tornado Trap','trap',3);
 
 /* Heroes */
@@ -323,8 +323,8 @@ def(28000007,'Dragon Duke','hero',30,Object.assign(seq(21,25,400e3,10e3,7.5,'d')
 
 /* Other buildings */
 def(1000106,'Squad Barracks','other',12,{1:[2,'e',1.7e6],2:[3,'e',3e6],3:[5,'e',3.8e6],4:[6,'e',6e6],5:[7,'e',7.5e6],6:[7.5,'e',10e6],7:[8,'e',12.5e6],8:[9.5,'e',15e6],9:[10,'e',16e6],10:[11,'e',20e6],11:[13.5,'e',26e6],12:[16,'e',32e6]});
-def(1000000,'Army Camp','other',15,two(15,[11,'e',23e6],[14.5,'e',29e6]));
-def(1000026,'Dark Barracks','other',14,two(14,[12,'e',23e6],[15,'e',29e6]));
+def(1000000,'Army Camp','other',14,{14:[11,'e',23e6]});
+def(1000026,'Dark Barracks','other',13,{13:[12,'e',23e6]});
 def(1000070,'Blacksmith','other',11,{10:[11,'e',21e6],11:[15,'e',30e6,1]});
 def(1000024,'Dark Elixir Storage','other',14,two(14,[11.5,'e',19.5e6],[13,'e',24e6]));
 def(1000005,'Gold Storage','other',20,two(20,[10,'e',14.5e6],[11,'e',18e6]));
@@ -337,10 +337,10 @@ def(1000023,'Dark Elixir Drill','other',12,two(12,[5,'e',10e6],[6.5,'e',12.5e6])
  .forEach(([i,n,m])=>def(i,n,'other',m));
 
 /* Lab: troops */
-def(4000000,'Barbarian','lab',15,two(15,[10,'e',18e6],[13,'e',24e6]));
+def(4000000,'Barbarian','lab',14,{14:[10,'e',18e6]});
 def(4000001,'Archer','lab',15,two(15,[10,'e',18e6],[13,'e',24e6]));
 def(4000003,'Giant','lab',15,two(15,[10.5,'e',19.5e6],[13.5,'e',25.5e6]));
-def(4000002,'Goblin','lab',12,two(12,[10,'e',18.5e6],[13,'e',24.5e6]));
+def(4000002,'Goblin','lab',11,{11:[10,'e',18.5e6]});
 def(4000004,'Wall Breaker','lab',15,two(15,[10.5,'e',19.5e6],[13.5,'e',25.5e6]));
 def(4000005,'Balloon','lab',14,two(14,[11.5,'e',21.5e6],[14.5,'e',28e6]));
 def(4000006,'Wizard','lab',15,two(15,[11,'e',20.5e6],[14,'e',27e6]));
@@ -352,46 +352,46 @@ def(4000024,'Miner','lab',13,two(13,[11.5,'e',21.5e6],[14.5,'e',28e6]));
 def(4000059,'Electro Dragon','lab',10,two(10,[13,'e',25e6],[15.5,'e',31e6]));
 def(4000053,'Yeti','lab',9,two(9,[13,'e',24.5e6],[15.5,'e',30.5e6]));
 def(4000065,'Dragon Rider','lab',7,two(7,[13,'e',24.5e6],[15.5,'e',30.5e6]));
-def(4000095,'Electro Titan','lab',7,two(7,[13,'e',25e6],[15.5,'e',31e6]));
-def(4000110,'Root Rider','lab',6,two(6,[13.5,'e',26e6],[16,'e',31.5e6]));
+def(4000095,'Electro Titan','lab',6,{6:[13,'e',25e6]});
+def(4000110,'Root Rider','lab',5,{5:[13.5,'e',26e6]});
 def(4000132,'Thrower','lab',5,two(5,[13.5,'e',26e6],[16,'e',31.5e6]));
 def(4000177,'Meteor Golem','lab',4,two(4,[13.5,'e',26.5e6],[16,'e',32e6]));
 def(4000010,'Minion','lab',15,two(15,[11.5,'d',330e3],[14.5,'d',430e3]));
 def(4000011,'Hog Rider','lab',16,two(16,[11.5,'d',340e3],[14.5,'d',440e3]));
-def(4000012,'Valkyrie','lab',14,two(14,[12,'d',350e3],[15,'d',450e3]));
+def(4000012,'Valkyrie','lab',13,{13:[12,'d',350e3]});
 def(4000013,'Golem','lab',16,two(16,[12,'d',360e3],[15,'d',460e3]));
-def(4000015,'Witch','lab',10,two(10,[12.5,'d',370e3],[15.5,'d',470e3]));
+def(4000015,'Witch','lab',9,{9:[12.5,'d',370e3]});
 def(4000017,'Lava Hound','lab',9,two(9,[12.5,'d',370e3],[15.5,'d',470e3]));
 def(4000022,'Bowler','lab',11,two(11,[12.5,'d',370e3],[15.5,'d',470e3]));
-def(4000058,'Ice Golem','lab',10,{10:[12.5,'d',360e3]});
-def(4000082,'Headhunter','lab',6,two(6,[13,'d',380e3],[15.5,'d',480e3]));
+def(4000058,'Ice Golem','lab',9);
+def(4000082,'Headhunter','lab',5,{5:[13,'d',380e3]});
 def(4000097,'Apprentice Warden','lab',4);
-def(4000123,'Druid','lab',6,two(6,[13.5,'d',395e3],[16,'d',495e3]));
+def(4000123,'Druid','lab',7,{6:[13.5,'d',395e3],7:[16,'d',495e3,1]});
 def(4000109,'Ruin Witch','lab',5,two(5,[13.5,'d',400e3],[16,'d',500e3]));
 /* Lab: spells */
 def(26000153,'Heroic Spell','lab',4,{2:[13,'e',21e6],3:[14,'e',25.5e6],4:[15.5,'e',32e6]});
 def(26000000,'Lightning Spell','lab',14,two(14,[11,'e',20e6],[14,'e',27e6]));
 def(26000001,'Healing Spell','lab',13,two(13,[11.5,'e',21e6],[14.5,'e',28e6]));
-def(26000005,'Freeze Spell','lab',9,two(9,[12,'e',22e6],[14.5,'e',28.5e6]));
-def(26000016,'Clone Spell','lab',10,two(10,[12,'e',22e6],[15,'e',29e6]));
-def(26000098,'Revive Spell','lab',6,two(6,[12.5,'e',23.5e6],[15,'e',30.5e6]));
-def(26000035,'Invisibility Spell','lab',5,two(5,[11.5,'e',21.5e6],[14.5,'e',28.5e6]));
-def(26000010,'Earthquake Spell','lab',9,{9:[14.5,'d',440e3]});
+def(26000005,'Freeze Spell','lab',8);
+def(26000016,'Clone Spell','lab',9);
+def(26000098,'Revive Spell','lab',5);
+def(26000035,'Invisibility Spell','lab',4);
+def(26000010,'Earthquake Spell','lab',8);
 def(26000011,'Haste Spell','lab',8,{8:[14.5,'d',460e3]});
-def(26000017,'Skeleton Spell','lab',10,two(10,[12,'d',350e3],[15,'d',450e3]));
+def(26000017,'Skeleton Spell','lab',8);
 def(26000028,'Bat Spell','lab',9,two(9,[12,'d',350e3],[15,'d',450e3]));
-def(26000070,'Overgrowth Spell','lab',6,{6:[15.5,'d',470e3]});
-def(26000123,'Angry Spell','lab',5,{5:[15.5,'d',480e3]});
-def(26000109,'Ice Block Spell','lab',7,{7:[15.5,'d',490e3]});
+def(26000070,'Overgrowth Spell','lab',5);
+def(26000123,'Angry Spell','lab',4);
+def(26000109,'Ice Block Spell','lab',6);
 [[26000002,'Rage Spell',7],[26000003,'Jump Spell',5],[26000053,'Recall Spell',7],[26000120,'Totem Spell',5],[26000009,'Poison Spell',13]].forEach(([i,n,m])=>def(i,n,'lab',m));
 /* Lab: siege machines */
-def(4000087,'Log Launcher','lab',7,two(7,[12,'e',22e6],[15,'e',29e6]));
-def(4000091,'Flame Flinger','lab',7,two(7,[12,'e',22e6],[15,'e',29e6]));
-def(4000075,'Siege Barracks','lab',7,two(7,[12,'e',22e6],[15,'e',29e6]));
-def(4000092,'Battle Drill','lab',7,two(7,[12,'e',22e6],[15,'e',29e6]));
-def(4000052,'Battle Blimp','lab',7,two(7,[11.5,'e',21e6],[14.5,'e',28e6]));
-def(4000062,'Stone Slammer','lab',7,two(7,[11.5,'e',21e6],[14.5,'e',28e6]));
-def(4000188,'Sky Wagon','lab',5,two(5,[13,'e',23e6],[15.5,'e',30e6]));
+def(4000087,'Log Launcher','lab',6);
+def(4000091,'Flame Flinger','lab',6,{6:[12,'e',22e6]});
+def(4000075,'Siege Barracks','lab',6);
+def(4000092,'Battle Drill','lab',6);
+def(4000052,'Battle Blimp','lab',6);
+def(4000062,'Stone Slammer','lab',6);
+def(4000188,'Sky Wagon','lab',4);
 def(4000051,'Wall Wrecker','lab',6); def(4000135,'Troop Launcher','lab',4);
 /* Lab: squads, in Squad Barracks unlock order */
 [['Barch Squad',[11,'e',23.5e6],[15.5,'e',32.5e6]],['Giant Wizard Squad',[12,'e',25e6],[16,'e',32.5e6]],['Wall Breaker Squad',[10.5,'e',23e6],[14,'e',30.5e6]],
