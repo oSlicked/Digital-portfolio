@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0e1013">
+<meta name="theme-color" content="#0b0a12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,170 +15,178 @@
 <link rel="icon" type="image/png" href="/coc-icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e1013; --ink:#eceae4; --mute:#8d9099; --dim:#555a64; --line:#23262d; --line2:#30343c; --card:#14171b; --card2:#1a1d22;
-  --go:#c8f04a; --go-ink:#11140a; --warn:#ff8a3d;
-  --g:#f2c443; --e:#d67bff; --d:#9aa7bd;
-  --display:'Bricolage Grotesque',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --bg:#0b0a12; --bg2:#12101c; --card:#171523; --card2:#1f1c2e; --line:#2a2640; --line2:#3a3554;
+  --ink:#f4efe4; --mute:#a59fbd; --dim:#6c6688;
+  --amber:#ffb23e; --amber-ink:#1d1204; --teal:#3fe0b0; --teal-ink:#04140f; --red:#ff6b5e;
+  --g:#ffd24a; --e:#ff6fd8; --d:#8f84ff;
+  --disp:'Unbounded',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--display);-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + var(--safe-b));
-  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.035) 1px,transparent 0);background-size:22px 22px}
+body{background:var(--bg);color:var(--ink);font:600 15px/1.45 var(--body);-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + var(--safe-b));min-height:100vh;
+  background-image:radial-gradient(900px 500px at 110% -10%,rgba(143,132,255,.18),transparent 60%),radial-gradient(700px 420px at -20% 0%,rgba(255,178,62,.10),transparent 60%)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.mono{font-family:var(--mono)}
+.num{font-variant-numeric:tabular-nums}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 
-/* top */
-header.top{padding:calc(env(safe-area-inset-top,0px) + 18px) 0 6px}
-.brand{display:flex;align-items:center;gap:12px}
-.badge{width:46px;height:46px;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;font:800 22px/1 var(--display);letter-spacing:-.04em}
-.brand h1{font:800 22px/1.05 var(--display);letter-spacing:-.03em}
-.brand small{display:block;font:500 12px/1.3 var(--mono);color:var(--mute);margin-top:3px}
-.chip{margin-left:auto;font:600 11px/1 var(--mono);padding:7px 9px;border:1px solid var(--line2);border-radius:99px;color:var(--mute);white-space:nowrap}
-.acct{display:flex;border:1px solid var(--line2);border-radius:99px;padding:2px;margin-left:auto}
-.acct button{font:700 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:6px 9px;border-radius:99px;color:var(--mute)}
+/* header */
+header.top{padding:calc(env(safe-area-inset-top,0px) + 18px) 0 4px;display:flex;align-items:center;gap:12px}
+.hex{width:48px;height:54px;flex:none;display:grid;place-items:center;font:800 19px/1 var(--disp);color:var(--amber-ink);
+  background:linear-gradient(160deg,#ffd27a,#ff9a1f);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.ttl h1{font:800 18px/1.1 var(--disp);letter-spacing:-.01em}
+.ttl small{display:block;font:700 12px/1.3 var(--body);color:var(--mute);margin-top:4px}
+.ttl small b{color:var(--ink)}
+.ttl small.old b{color:var(--red)}
+.acct{margin-left:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.acct button{font:800 12px/1 var(--body);padding:8px 12px;border-radius:99px;color:var(--mute)}
 .acct button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.acct+.chip{margin-left:8px}
-.chip.old{border-color:var(--warn);color:var(--warn)}
 
 /* sections */
-section.tab{display:none;padding-top:10px}
-section.tab.on{display:block;animation:in .25s ease}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-h2{font:800 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
-h2 span{font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--dim)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+section.tab{display:none;padding-top:12px}
+section.tab.on{display:block;animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font:700 12px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:28px 2px 12px;display:flex;align-items:baseline;gap:10px}
+h2 span{font:700 12px/1 var(--body);letter-spacing:0;text-transform:none;color:var(--dim);margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.note{font:600 12px/1.5 var(--body);color:var(--dim);padding:0 16px 14px}
 
 /* hero */
-.hero{padding:18px 18px 16px;position:relative;overflow:hidden}
-.hero .k{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.hero .big{font:800 54px/.95 var(--display);letter-spacing:-.05em;margin:10px 0 8px;font-variant-numeric:tabular-nums}
-.hero .big i{font-style:normal;font-size:.42em;color:var(--mute);margin:0 .18em 0 .04em;letter-spacing:0}
-.hero .what{font:600 17px/1.3 var(--display)}
-.hero .sub{color:var(--mute);font-size:13px;margin-top:3px}
-.hero.ready{background:var(--go);color:var(--go-ink);border-color:var(--go)}
-.hero.ready .k,.hero.ready .sub,.hero.ready .big i{color:rgba(17,20,10,.62)}
-.hero .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.btn{font:700 13px/1 var(--display);padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--card2)}
+.hero{padding:20px;position:relative;overflow:hidden}
+.hero .k{font:700 11px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.hero .big{font:800 50px/1 var(--disp);letter-spacing:-.04em;margin:14px 0 10px}
+.hero .big i{font-style:normal;font-size:.4em;color:var(--mute);margin:0 .2em 0 .05em;letter-spacing:0}
+.hero .what{font:800 18px/1.3 var(--body)}
+.hero .sub{color:var(--mute);font-size:13px;margin-top:4px}
+.hero .acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.hero.ready{background:linear-gradient(150deg,#ffc35e,#ff9a1f);border-color:transparent;color:var(--amber-ink)}
+.hero.ready .k,.hero.ready .sub{color:rgba(29,18,4,.65)}
+.hero.ready .btn{background:var(--amber-ink);color:#ffc35e;border-color:var(--amber-ink)}
+.hero .todo{margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.hero .todo div{display:flex;align-items:center;gap:10px;font:800 16px/1.25 var(--body)}
+.hero .todo em{font:700 10px/1 var(--disp);font-style:normal;letter-spacing:.08em;padding:5px 7px;border-radius:6px;background:rgba(29,18,4,.14)}
+
+.btn{font:800 13px/1 var(--body);padding:11px 15px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);white-space:nowrap}
 .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.hero.ready .btn{background:var(--go-ink);color:var(--go);border-color:var(--go-ink)}
+.btn.sm{padding:8px 11px;font-size:12px;border-radius:10px}
 .btn:active{transform:scale(.97)}
 
-/* lanes */
-.lane{display:grid;grid-template-columns:34px 1fr auto;gap:0 12px;padding:14px 14px 13px;border-top:1px solid var(--line);align-items:center}
-.lane:first-child{border-top:0}
-.lane .n{font:800 15px/1 var(--mono);width:34px;height:34px;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--mute)}
-.lane .job{font:700 15px/1.25 var(--display);min-width:0}
-.lane .meta{font:400 12px/1.35 var(--mono);color:var(--mute);margin-top:3px}
-.lane .meta b{color:var(--ink);font-weight:600}
-.lane .t{text-align:right;font:600 15px/1 var(--mono);font-variant-numeric:tabular-nums}
-.lane .t small{display:block;font-weight:400;font-size:11px;color:var(--dim);margin-top:5px}
-.lane .bar{grid-column:2/4;height:3px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}
-.lane .bar i{display:block;height:100%;background:var(--ink)}
-.lane.free .n{background:var(--go);border-color:var(--go);color:var(--go-ink)}
-.lane.free .job{color:var(--go)}
-.lane .next{grid-column:2/4;font:400 12px/1.4 var(--mono);color:var(--dim);margin-top:8px}
-.lane .next b{color:var(--mute);font-weight:600}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:1px;margin-right:5px}
+/* rows */
+.row{display:grid;grid-template-columns:38px 1fr auto;gap:0 12px;padding:14px 16px;border-top:1px solid var(--line);align-items:center}
+.row:first-child{border-top:0}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:800 12px/1 var(--disp);background:var(--card2);color:var(--mute);border:1px solid var(--line)}
+.ic.g{color:var(--g)}.ic.e{color:var(--e)}.ic.d{color:var(--d)}
+.row .nm{font:800 15px/1.25 var(--body);min-width:0}
+.row .mt{font:600 12px/1.4 var(--body);color:var(--mute);margin-top:3px}
+.row .mt b{color:var(--ink);font-weight:800}
+.row .rt{text-align:right;font:700 15px/1 var(--disp);letter-spacing:-.02em}
+.row .rt small{display:block;font:700 11px/1 var(--body);letter-spacing:0;color:var(--dim);margin-top:6px}
+.row .bar{grid-column:2/4;height:4px;background:var(--line);border-radius:3px;margin-top:11px;overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--d),var(--teal))}
+.row.free .ic{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+.row.free .nm{color:var(--teal)}
+.row.done .nm{color:var(--mute);text-decoration:line-through}
+.row.wait{opacity:.5}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:0;margin-right:5px}
 .dot.g{background:var(--g)}.dot.e{background:var(--e)}.dot.d{background:var(--d)}
-.boost{font:700 10px/1 var(--mono);color:var(--go);border:1px solid var(--go);border-radius:4px;padding:2px 4px;margin-left:6px;vertical-align:2px}
-.est{font:600 10px/1 var(--mono);color:var(--warn);margin-left:6px}
+.tag{font:800 10px/1 var(--body);letter-spacing:.04em;padding:3px 6px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.tag.boost{color:var(--teal);border:1px solid var(--teal)}
+.tag.est{color:var(--amber);border:1px solid var(--amber)}
+.tag.def{color:var(--bg);background:var(--amber)}
 
-/* loot */
+/* lab list */
+ol.lab{list-style:none}
+ol.lab li{display:grid;grid-template-columns:64px 1fr auto;gap:0 12px;padding:13px 16px;border-top:1px solid var(--line);align-items:center}
+ol.lab li:first-child{border-top:0}
+ol.lab .when{font:700 12px/1.25 var(--body);color:var(--mute)}
+ol.lab .when b{display:block;font:800 14px/1.2 var(--disp);color:var(--ink);letter-spacing:-.02em}
+ol.lab .nm{font:800 15px/1.25 var(--body)}
+ol.lab .mt{font:600 12px/1.4 var(--body);color:var(--dim);margin-top:2px}
+ol.lab li.now{background:linear-gradient(90deg,rgba(63,224,176,.12),transparent)}
+ol.lab li.now .nm{color:var(--teal)}
+ol.lab li.run .when b{color:var(--d)}
+
+/* trio */
 .trio{display:grid;grid-template-columns:repeat(3,1fr)}
-.trio>div{padding:14px;border-left:1px solid var(--line)}
+.trio>div{padding:16px;border-left:1px solid var(--line)}
 .trio>div:first-child{border-left:0}
-.trio .k{font:600 11px/1 var(--mono);color:var(--mute);letter-spacing:.06em}
-.trio .v{font:800 26px/1 var(--display);letter-spacing:-.03em;margin-top:9px;font-variant-numeric:tabular-nums}
-.trio .s{font:400 11px/1.3 var(--mono);color:var(--dim);margin-top:5px}
-.note{font:400 12px/1.5 var(--mono);color:var(--dim);padding:10px 14px 14px}
-
-/* timeline */
-.tl{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.tl-in{position:relative;min-width:640px;padding:28px 12px 8px 82px}
-.tl-row{position:relative;height:30px;margin-bottom:6px}
-.tl-row .lb{position:absolute;left:-74px;top:7px;font:600 11px/1 var(--mono);color:var(--mute);width:66px}
-.tl-b{position:absolute;top:2px;height:26px;border-radius:6px;font:600 10px/26px var(--mono);padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid rgba(255,255,255,.12)}
-.tl-b.g{background:rgba(242,196,67,.22);color:#f6d77a}.tl-b.e{background:rgba(214,123,255,.2);color:#e3a8ff}.tl-b.d{background:rgba(154,167,189,.2);color:#c9d2e2}
-.tl-b.run{background:var(--card2);color:var(--ink);border-color:var(--line2)}
-.tl-ax{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line);font:400 10px/1 var(--mono);color:var(--dim)}
-.tl-ax em{position:absolute;top:8px;left:4px;font-style:normal;white-space:nowrap}
-.tl-now{position:absolute;top:0;bottom:0;border-left:2px solid var(--go)}
-
-/* queue */
-details.q{border-top:1px solid var(--line)}
-details.q:first-child{border-top:0}
-details.q summary{list-style:none;padding:14px;display:flex;align-items:center;gap:10px;cursor:pointer;font:700 15px/1.2 var(--display)}
-details.q summary::-webkit-details-marker{display:none}
-details.q summary .c{margin-left:auto;font:400 12px/1 var(--mono);color:var(--mute)}
-details.q summary::after{content:'+';font:400 18px/1 var(--mono);color:var(--dim);margin-left:8px}
-details.q[open] summary::after{content:'−'}
-ol.steps{list-style:none;padding:0 14px 12px}
-ol.steps li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px dashed var(--line)}
-ol.steps li b{font:600 14px/1.3 var(--display)}
-ol.steps li .w{font:400 12px/1.3 var(--mono);color:var(--mute);text-align:right}
-ol.steps li .c{font:400 12px/1.3 var(--mono);color:var(--dim)}
-ol.steps li.cur b::before{content:'▶ ';color:var(--go);font-size:11px}
+.trio .k{font:700 11px/1.2 var(--body);color:var(--mute)}
+.trio .v{font:800 22px/1 var(--disp);letter-spacing:-.03em;margin-top:10px}
+.trio .s{font:600 11px/1.3 var(--body);color:var(--dim);margin-top:6px}
 
 /* max */
-.maxgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mx{padding:16px}
-.mx .k{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.mx .v{font:800 30px/1 var(--display);letter-spacing:-.04em;margin:12px 0 6px}
-.mx .s{font:400 12px/1.45 var(--mono);color:var(--mute)}
-.mx.wide{grid-column:1/3}
-.mx.hot{border-color:var(--warn)}
-.mx.hot .k{color:var(--warn)}
-.meter{height:8px;background:var(--line);border-radius:4px;margin-top:12px;overflow:hidden;display:flex}
-.meter i{display:block;height:100%}
-table.bk{width:100%;border-collapse:collapse;font:400 13px/1.35 var(--display)}
-table.bk td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
-table.bk tr:first-child td{border-top:0}
-table.bk td.r{text-align:right;font:400 12px/1.4 var(--mono);color:var(--mute);white-space:nowrap}
-table.bk small{display:block;font:400 11px/1.35 var(--mono);color:var(--dim);margin-top:2px}
+.miles{padding:18px 18px 8px}
+.miles .k{font:700 11px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.miles .v{font:800 34px/1 var(--disp);letter-spacing:-.04em;margin:12px 0 4px}
+.miles .s{color:var(--mute);font-size:13px}
+.ms{list-style:none;margin-top:14px}
+.ms li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px dashed var(--line);font:700 14px/1.3 var(--body)}
+.ms li i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.ms li.a i{background:var(--amber)}.ms li.h i{background:var(--d)}.ms li.l i{background:var(--teal)}
+.ms li span{font:700 13px/1 var(--disp);letter-spacing:-.02em;text-align:right}
+.ms li span small{display:block;font:700 11px/1 var(--body);letter-spacing:0;color:var(--dim);margin-top:5px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{padding:16px}
+.cat .k{font:700 11px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cat .v{font:800 26px/1 var(--disp);letter-spacing:-.04em;margin:12px 0 4px}
+.cat .s{font:600 12px/1.45 var(--body);color:var(--mute)}
+.cat.first{border-color:var(--amber)}
+.cat.first .k{color:var(--amber)}
+.meter{height:6px;background:var(--line);border-radius:4px;margin:12px 0 2px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.cat.first .meter i{background:var(--amber)}
+details.grp{border-top:1px solid var(--line)}
+details.grp:first-child{border-top:0}
+details.grp summary{list-style:none;display:flex;align-items:center;gap:10px;padding:15px 16px;font:800 15px/1.2 var(--body);cursor:pointer}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary::after{content:'+';margin-left:6px;font:700 18px/1 var(--disp);color:var(--dim)}
+details.grp[open] summary::after{content:'–'}
+details.grp summary span{margin-left:auto;font:700 12px/1 var(--body);color:var(--mute)}
+table.bk{width:100%;border-collapse:collapse;font:700 13px/1.35 var(--body)}
+table.bk td{padding:10px 16px;border-top:1px solid var(--line);vertical-align:top}
+table.bk td.r{text-align:right;font:600 12px/1.45 var(--body);color:var(--mute);white-space:nowrap}
+table.bk small{display:block;font:600 11px/1.35 var(--body);color:var(--dim);margin-top:2px}
 
 /* items */
 .items{display:grid;grid-template-columns:repeat(2,1fr)}
 .it{padding:12px 14px;border-top:1px solid var(--line);border-left:1px solid var(--line);display:flex;gap:10px;align-items:center}
 .it:nth-child(-n+2){border-top:0}.it:nth-child(2n+1){border-left:0}
-.it .q{font:800 22px/1 var(--display);min-width:30px;font-variant-numeric:tabular-nums}
+.it .q{font:800 20px/1 var(--disp);min-width:28px}
 .it .q.z{color:var(--dim)}
-.it b{font:600 13px/1.2 var(--display);display:block}
-.it small{font:400 11px/1.35 var(--mono);color:var(--dim)}
-.it .st{margin-left:auto;display:flex;flex-direction:column;gap:2px}
-.it .st button{width:24px;height:20px;border:1px solid var(--line2);border-radius:5px;font:600 12px/1 var(--mono);color:var(--mute)}
+.it b{font:800 13px/1.2 var(--body);display:block}
+.it small{font:600 11px/1.35 var(--body);color:var(--dim)}
+.it .st{margin-left:auto;display:flex;flex-direction:column;gap:3px}
+.it .st button{width:26px;height:21px;border:1px solid var(--line2);border-radius:6px;font:800 12px/1 var(--body);color:var(--mute)}
 
 /* tools */
 .tool{padding:16px;display:flex;flex-direction:column;gap:10px}
 .tool p{font-size:13px;color:var(--mute)}
-textarea{width:100%;min-height:90px;background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px;font:400 12px/1.4 var(--mono);resize:vertical}
-.msg{font:600 12px/1.4 var(--mono)}
-.msg.ok{color:var(--go)}.msg.bad{color:var(--warn)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
+textarea,input.tx{width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:11px;font:600 12px/1.4 ui-monospace,monospace}
+textarea{min-height:90px;resize:vertical}
+.msg{font:700 12px/1.4 var(--body)}
+.msg.ok{color:var(--teal)}.msg.bad{color:var(--red)}
+.acts2{display:flex;gap:8px;flex-wrap:wrap}
 
 /* nav */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(14,16,19,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + var(--safe-b))}
-nav.tabs .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-nav.tabs button{padding:10px 0 8px;border-radius:10px;font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 12px calc(10px + var(--safe-b))}
+nav.tabs .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border-radius:20px;
+  background:rgba(23,21,35,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line2);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+nav.tabs button{padding:12px 0;border-radius:15px;font:700 11px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.toast{position:fixed;left:50%;bottom:calc(86px + var(--safe-b));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);font:700 13px/1 var(--display);padding:12px 16px;border-radius:10px;transition:.25s;pointer-events:none;z-index:30}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);font:800 13px/1 var(--body);padding:12px 16px;border-radius:12px;transition:.25s;pointer-events:none;z-index:30}
 .toast.on{opacity:1;transform:translateX(-50%)}
-@media (min-width:640px){ .hero .big{font-size:68px} .items{grid-template-columns:repeat(3,1fr)} .it:nth-child(-n+3){border-top:0} .it:nth-child(2n+1){border-left:1px solid var(--line)} .it:nth-child(3n+1){border-left:0} }
+@media (min-width:640px){ .hero .big{font-size:62px} .items{grid-template-columns:repeat(3,1fr)} .it:nth-child(-n+3){border-top:0} .it:nth-child(2n+1){border-left:1px solid var(--line)} .it:nth-child(3n+1){border-left:0} .cats{grid-template-columns:repeat(3,1fr)} }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="brand">
-    <div class="badge">19</div>
-    <div><h1>Village plan</h1><small id="tag">#88RJQPR0P</small></div>
-    <div class="acct" id="acct"></div>
-    <div class="chip" id="expChip">export</div>
-  </div>
+  <div class="hex">19</div>
+  <div class="ttl"><h1>Village plan</h1><small id="sub"></small></div>
+  <div class="acct" id="acct"></div>
 </header>
 
 <!-- NOW -->
@@ -186,56 +194,58 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
   <div class="card hero" id="hero"></div>
   <h2>Builders <span id="busyTxt"></span></h2>
   <div class="card" id="builders"></div>
-  <h2>Lab and pets</h2>
-  <div class="card" id="labpet"></div>
-  <h2>Loot for the next 7 days <span>starts only</span></h2>
-  <div class="card"><div class="trio" id="need"></div><div class="note" id="needNote"></div></div>
+  <h2>Up next for builders <span>defenses first</span></h2>
+  <div class="card" id="upnext"></div>
+  <div class="note" id="heroNote" style="padding-top:10px"></div>
+  <h2>Laboratory</h2>
+  <div class="card" id="labNow"></div>
 </section>
 
-<!-- PLAN -->
-<section class="tab" id="t-plan">
-  <h2>Next 3 weeks <span>swipe</span></h2>
-  <div class="card tl"><div class="tl-in" id="tl"></div></div>
-  <h2>Queues</h2>
-  <div class="card" id="queues"></div>
+<!-- LAB -->
+<section class="tab" id="t-lab">
+  <h2>Lab schedule <span id="labSum"></span></h2>
+  <div class="card"><ol class="lab" id="labList"></ol></div>
+  <div class="note" style="padding-top:10px">No starts between 1 AM and 8 AM. Times have the 17% Gold Pass cut. Tap Do next to move a research to the front.</div>
+  <h2>Loot for the next 7 days <span>lab only</span></h2>
+  <div class="card"><div class="trio" id="need"></div></div>
 </section>
 
 <!-- MAX -->
 <section class="tab" id="t-max">
-  <h2>Time to max TH19 <span id="maxAsOf"></span></h2>
-  <div class="maxgrid" id="maxCards"></div>
-  <h2>Backlog: builders <span id="bkBsum"></span></h2>
-  <div class="card"><table class="bk" id="bkB"></table></div>
-  <h2>Backlog: lab <span id="bkLsum"></span></h2>
-  <div class="card"><table class="bk" id="bkL"></table></div>
+  <div class="card miles" id="miles"></div>
+  <h2>By category <span>17% off</span></h2>
+  <div class="cats" id="cats"></div>
+  <h2>What is left</h2>
+  <div class="card" id="left"></div>
+  <div class="note" style="padding-top:10px">Max levels are TH19 as of December 2026. New levels in the new year get added when you send them. EST means that level's cost was estimated.</div>
 </section>
 
 <!-- MORE -->
 <section class="tab" id="t-more">
   <h2>Boost now</h2>
   <div class="card tool">
-    <p>Tap when you drink one, and the schedule speeds up from this moment. A new export replaces these.</p>
-    <div class="row"><button class="btn solid" data-pot="b">Builder Potion</button><button class="btn" data-pot="r">Research Potion</button><button class="btn" data-pot="clear">Clear</button></div>
+    <p>Tap when you drink one and the times speed up from this moment. A new export clears these.</p>
+    <div class="acts2"><button class="btn solid" data-pot="r">Research Potion</button><button class="btn" data-pot="b">Builder Potion</button><button class="btn" data-pot="clear">Clear</button></div>
     <div class="msg" id="potMsg"></div>
   </div>
   <h2>Magic items <span>tap to adjust</span></h2>
   <div class="card"><div class="items" id="items"></div></div>
   <h2>Dark Elixir looted <span>auto, every 10 min</span></h2>
   <div class="card"><div class="trio" id="lt"></div><div class="note" id="ltNote">Loading…</div></div>
-  <div class="row" style="margin-top:10px"><a class="btn" href="/clash" style="text-decoration:none">Open loot tracker</a></div>
+  <div class="acts2" style="margin-top:10px"><a class="btn" href="/clash" style="text-decoration:none">Open loot tracker</a></div>
   <h2>New export</h2>
   <div class="card tool">
     <p>In game: Settings, More Settings, Data Export, Copy. Paste it here and everything updates.</p>
-    <textarea id="expIn" placeholder='{"tag":"#88RJQPR0P", ...}'></textarea>
-    <div class="row"><button class="btn solid" id="expGo">Load export</button><button class="btn" id="expReset">Use built in</button></div>
+    <textarea id="expIn"></textarea>
+    <div class="acts2"><button class="btn solid" id="expGo">Load export</button><button class="btn" id="expReset">Use built in</button></div>
     <div class="msg" id="expMsg"></div>
   </div>
   <h2>Sync between devices</h2>
   <div class="card tool" id="syncPad"></div>
   <h2>Ask Claude</h2>
   <div class="card tool">
-    <p>Copies a summary of your plan and opens Claude. Paste it in with your question.</p>
-    <div class="row"><button class="btn solid" id="askBtn">Copy and open Claude</button></div>
+    <p>Copies a summary of this account and opens Claude. Paste it in with your question.</p>
+    <div class="acts2"><button class="btn solid" id="askBtn">Copy and open Claude</button></div>
     <div class="msg" id="askMsg"></div>
   </div>
 </section>
@@ -243,285 +253,176 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 
 <nav class="tabs"><div class="in">
   <button data-go="now" aria-selected="true">Now</button>
-  <button data-go="plan" aria-selected="false">Plan</button>
+  <button data-go="lab" aria-selected="false">Lab</button>
   <button data-go="max" aria-selected="false">Max</button>
   <button data-go="more" aria-selected="false">More</button>
 </div></nav>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ================= DATA ================= */
-/* Planning assumption: 17% off upgrade time and cost (Gold Pass). All plan days below are base game days. */
-const GP=0.83, H=36e5, D=864e5;
-const SLEEP=[1,8];   // no starts 1 AM to 8 AM
-/* The export this page was built from */
-const BAKED_MAIN = {"tag":"#88RJQPR0P","timestamp":1795656565,"helpers":[{"data":93000000,"lvl":5,"helper_cooldown":65558},{"data":93000001,"lvl":1,"helper_cooldown":65558},{"data":93000002,"lvl":1,"helper_cooldown":65558},{"data":93000003,"lvl":1}],"guardians":[{"data":107000000,"lvl":5},{"data":107000001,"lvl":5},{"data":107000008,"lvl":1}],"buildings":[{"data":1000013,"lvl":18,"gear_up":1},{"data":1000071,"lvl":12,"timer":119342,"helper_recurrent":true},{"data":1000079,"lvl":3,"timer":267195},{"data":1000097,"types":[{"data":103000011,"modules":[{"data":102000033,"lvl":1},{"data":102000034,"lvl":1},{"data":102000035,"lvl":1}]},{"data":103000012,"modules":[{"data":102000036,"lvl":1},{"data":102000037,"lvl":1},{"data":102000038,"lvl":1}]},{"data":103000013,"modules":[{"data":102000039,"lvl":1},{"data":102000040,"lvl":1},{"data":102000041,"lvl":1}]}]},{"data":1000106,"lvl":2,"timer":182212,"extra":true},{"data":1000107,"lvl":1,"timer":945888},{"data":1000107,"lvl":0,"timer":130856},{"data":1000108,"lvl":0,"timer":140636},{"data":1000108,"lvl":0,"timer":225914},{"data":1000000,"lvl":14,"cnt":4},{"data":1000001,"lvl":19,"cnt":1},{"data":1000002,"lvl":17,"cnt":7},{"data":1000003,"lvl":19,"cnt":4},{"data":1000004,"lvl":17,"cnt":7},{"data":1000005,"lvl":19,"cnt":4},{"data":1000006,"lvl":19,"cnt":1},{"data":1000007,"lvl":17,"cnt":1},{"data":1000010,"lvl":15,"cnt":7},{"data":1000010,"lvl":16,"cnt":2},{"data":1000010,"lvl":19,"cnt":338},{"data":1000010,"lvl":20,"cnt":3},{"data":1000011,"lvl":17,"cnt":2},{"data":1000012,"lvl":2,"cnt":1},{"data":1000012,"lvl":16,"cnt":4},{"data":1000013,"lvl":18,"cnt":3},{"data":1000014,"lvl":15,"cnt":1},{"data":1000015,"lvl":8,"cnt":5},{"data":1000019,"lvl":17,"cnt":5},{"data":1000020,"lvl":9,"cnt":1},{"data":1000021,"lvl":13,"cnt":4},{"data":1000023,"lvl":10,"cnt":2},{"data":1000023,"lvl":11,"cnt":1},{"data":1000024,"lvl":13,"cnt":1},{"data":1000026,"lvl":13,"cnt":1},{"data":1000027,"lvl":12,"cnt":3},{"data":1000028,"lvl":7,"cnt":2},{"data":1000029,"lvl":8,"cnt":1},{"data":1000032,"lvl":13,"cnt":2},{"data":1000059,"lvl":9,"cnt":1},{"data":1000064,"lvl":1,"cnt":1},{"data":1000068,"lvl":12,"cnt":1},{"data":1000070,"lvl":10,"cnt":1},{"data":1000072,"lvl":4,"cnt":2},{"data":1000077,"lvl":5,"cnt":1},{"data":1000084,"lvl":4,"cnt":3},{"data":1000085,"lvl":4,"cnt":3},{"data":1000086,"lvl":2,"cnt":1},{"data":1000089,"lvl":3,"cnt":2},{"data":1000093,"lvl":1,"cnt":1},{"data":1000102,"lvl":2,"cnt":2},{"data":1000105,"lvl":1,"cnt":1}],"traps":[{"data":12000000,"lvl":13,"cnt":8},{"data":12000001,"lvl":1,"cnt":1},{"data":12000001,"lvl":12,"cnt":9},{"data":12000002,"lvl":11,"cnt":8},{"data":12000005,"lvl":4,"cnt":1},{"data":12000005,"lvl":12,"cnt":7},{"data":12000006,"lvl":7,"cnt":7},{"data":12000006,"lvl":8,"cnt":2},{"data":12000008,"lvl":4,"cnt":2},{"data":12000008,"lvl":5,"cnt":2},{"data":12000016,"lvl":3,"cnt":1},{"data":12000020,"lvl":4,"cnt":1}],"decos":[{"data":18000000,"cnt":1},{"data":18000001,"cnt":4},{"data":18000003,"cnt":1},{"data":18000005,"cnt":4},{"data":18000006,"cnt":4},{"data":18000007,"cnt":1},{"data":18000008,"cnt":1},{"data":18000009,"cnt":1},{"data":18000010,"cnt":1},{"data":18000033,"cnt":1},{"data":18000037,"cnt":1},{"data":18000060,"cnt":1},{"data":18000063,"cnt":1},{"data":18000064,"cnt":1},{"data":18000065,"cnt":1},{"data":18000067,"cnt":1},{"data":18000069,"cnt":1},{"data":18000070,"cnt":1},{"data":18000071,"cnt":1},{"data":18000072,"cnt":1},{"data":18000090,"cnt":1},{"data":18000103,"cnt":1},{"data":18000126,"cnt":1},{"data":18000127,"cnt":1},{"data":18000130,"cnt":1},{"data":18000135,"cnt":1},{"data":18000136,"cnt":1},{"data":18000137,"cnt":1},{"data":18000138,"cnt":1},{"data":18000140,"cnt":1},{"data":18000141,"cnt":1},{"data":18000155,"cnt":1},{"data":18000157,"cnt":1},{"data":18000162,"cnt":1},{"data":18000165,"cnt":1},{"data":18000166,"cnt":1},{"data":18000171,"cnt":1},{"data":18000172,"cnt":1},{"data":18000178,"cnt":1},{"data":18000184,"cnt":1},{"data":18000185,"cnt":1},{"data":18000190,"cnt":1},{"data":18000192,"cnt":1},{"data":18000193,"cnt":1},{"data":18000196,"cnt":1},{"data":18000199,"cnt":1}],"obstacles":[{"data":8000004,"cnt":1},{"data":8000007,"cnt":1},{"data":8000088,"cnt":1},{"data":8000089,"cnt":3},{"data":8000090,"cnt":2},{"data":8000108,"cnt":1},{"data":8000116,"cnt":1},{"data":8000117,"cnt":2},{"data":8000127,"cnt":3},{"data":8000128,"cnt":1},{"data":8000129,"cnt":2},{"data":8000131,"cnt":2},{"data":8000133,"cnt":1},{"data":8000135,"cnt":1},{"data":8000136,"cnt":1},{"data":8000137,"cnt":1},{"data":8000138,"cnt":2},{"data":8000139,"cnt":1}],"units":[{"data":4000000,"lvl":13},{"data":4000001,"lvl":15},{"data":4000002,"lvl":10},{"data":4000003,"lvl":14},{"data":4000004,"lvl":14},{"data":4000005,"lvl":13},{"data":4000006,"lvl":14},{"data":4000007,"lvl":11},{"data":4000008,"lvl":14},{"data":4000009,"lvl":13},{"data":4000010,"lvl":14},{"data":4000011,"lvl":15},{"data":4000012,"lvl":12},{"data":4000013,"lvl":15},{"data":4000015,"lvl":8},{"data":4000017,"lvl":8},{"data":4000022,"lvl":10},{"data":4000023,"lvl":12},{"data":4000024,"lvl":12},{"data":4000053,"lvl":8},{"data":4000058,"lvl":9},{"data":4000059,"lvl":9},{"data":4000065,"lvl":6,"timer":89662},{"data":4000082,"lvl":4},{"data":4000095,"lvl":5},{"data":4000097,"lvl":4},{"data":4000109,"lvl":4},{"data":4000110,"lvl":4},{"data":4000123,"lvl":6},{"data":4000132,"lvl":4},{"data":4000150,"lvl":4},{"data":4000177,"lvl":3},{"data":4000195,"lvl":2},{"data":4000196,"lvl":1}],"siege_machines":[{"data":4000051,"lvl":6},{"data":4000052,"lvl":6},{"data":4000062,"lvl":6},{"data":4000075,"lvl":6},{"data":4000087,"lvl":6},{"data":4000091,"lvl":5},{"data":4000092,"lvl":6},{"data":4000135,"lvl":4},{"data":4000188,"lvl":4}],"heroes":[{"data":28000000,"lvl":110},{"data":28000001,"lvl":110},{"data":28000002,"lvl":85},{"data":28000004,"lvl":55},{"data":28000006,"lvl":95},{"data":28000007,"lvl":25}],"spells":[{"data":26000000,"lvl":13},{"data":26000001,"lvl":12},{"data":26000002,"lvl":7},{"data":26000003,"lvl":5},{"data":26000005,"lvl":8},{"data":26000009,"lvl":12},{"data":26000010,"lvl":8},{"data":26000011,"lvl":7},{"data":26000016,"lvl":9},{"data":26000017,"lvl":8},{"data":26000028,"lvl":8},{"data":26000035,"lvl":4},{"data":26000053,"lvl":7},{"data":26000070,"lvl":5},{"data":26000098,"lvl":5},{"data":26000109,"lvl":6},{"data":26000120,"lvl":5},{"data":26000123,"lvl":4}],"pets":[{"data":73000000,"lvl":15},{"data":73000001,"lvl":15},{"data":73000002,"lvl":15},{"data":73000003,"lvl":15},{"data":73000004,"lvl":10},{"data":73000007,"lvl":15},{"data":73000008,"lvl":15},{"data":73000009,"lvl":15},{"data":73000010,"lvl":10},{"data":73000011,"lvl":11,"timer":38748},{"data":73000016,"lvl":10},{"data":73000017,"lvl":10}],"equipment":[{"data":90000000,"lvl":14},{"data":90000001,"lvl":18},{"data":90000002,"lvl":14},{"data":90000003,"lvl":14},{"data":90000004,"lvl":18},{"data":90000005,"lvl":18},{"data":90000006,"lvl":18},{"data":90000007,"lvl":14},{"data":90000008,"lvl":18},{"data":90000009,"lvl":18},{"data":90000010,"lvl":20},{"data":90000011,"lvl":18},{"data":90000012,"lvl":18},{"data":90000013,"lvl":27},{"data":90000014,"lvl":27},{"data":90000015,"lvl":23},{"data":90000016,"lvl":1},{"data":90000017,"lvl":18},{"data":90000019,"lvl":27},{"data":90000020,"lvl":18},{"data":90000022,"lvl":23},{"data":90000024,"lvl":18},{"data":90000032,"lvl":8},{"data":90000034,"lvl":18},{"data":90000035,"lvl":27},{"data":90000039,"lvl":20},{"data":90000040,"lvl":27},{"data":90000041,"lvl":17},{"data":90000042,"lvl":18},{"data":90000043,"lvl":18},{"data":90000044,"lvl":11},{"data":90000047,"lvl":8},{"data":90000048,"lvl":11},{"data":90000049,"lvl":26},{"data":90000050,"lvl":20},{"data":90000051,"lvl":1},{"data":90000052,"lvl":18},{"data":90000053,"lvl":26},{"data":90000056,"lvl":14},{"data":90000057,"lvl":1},{"data":90000059,"lvl":1},{"data":90000060,"lvl":15},{"data":90000061,"lvl":1},{"data":90000062,"lvl":1},{"data":90000063,"lvl":1}],"house_parts":[82000000,82000001,82000002,82000003,82000004,82000006,82000008,82000009,82000010,82000011,82000013,82000014,82000015,82000016,82000017,82000020,82000022,82000025,82000029,82000031,82000032,82000045,82000046,82000048,82000049,82000052,82000053,82000055,82000058,82000059,82000060,82000061,82000062,82000063,82000064,82000066,82000067,82000081,82000082,82000084,82000087,82000088,82000089,82000090,82000092,82000094],"skins":[52000020,52000004,52000012,52000015,52000025,52000063,52000055,52000056,52000065,52000039,52000051,52000067,52000041,52000097,52000090,52000092,52000122,52000105,52000126,52000120,52000136,52000128,52000141,52000174,52000060,52000131,52000150,52000194,52000210,52000022,52000176,52000198,52000253,52000215,52000181,52000238,52000023,52000183,52000258,52000099,52000220,52000206,52000005,52000264,52000226,52000248,52000292,52000320,52000270,52000331,52000304,52000337,52000349],"building_variants":[119000001,119000002],"sceneries":[60000015,60000034,60000017,60000014,60000035,60000059,60000064,60000066,60000072,60000073,60000069,60000078],"buildings2":[{"data":1000033,"lvl":4,"cnt":46},{"data":1000033,"lvl":5,"cnt":127},{"data":1000033,"lvl":9,"cnt":2},{"data":1000033,"lvl":10,"cnt":5},{"data":1000034,"lvl":10,"cnt":1},{"data":1000035,"lvl":10,"cnt":3},{"data":1000036,"lvl":10,"cnt":2},{"data":1000037,"lvl":10,"cnt":3},{"data":1000038,"lvl":10,"cnt":2},{"data":1000039,"lvl":10,"cnt":1},{"data":1000040,"lvl":12,"cnt":1},{"data":1000041,"lvl":10,"cnt":3},{"data":1000042,"lvl":1,"cnt":6},{"data":1000043,"lvl":10,"cnt":3},{"data":1000044,"lvl":10,"cnt":3},{"data":1000045,"lvl":10,"cnt":1},{"data":1000046,"lvl":10,"cnt":1},{"data":1000048,"lvl":10,"cnt":3},{"data":1000049,"lvl":1,"cnt":2},{"data":1000050,"lvl":8,"cnt":3},{"data":1000050,"lvl":10,"cnt":2},{"data":1000051,"lvl":9,"cnt":1},{"data":1000052,"lvl":10,"cnt":1},{"data":1000053,"lvl":1,"cnt":1},{"data":1000054,"lvl":10,"cnt":1},{"data":1000055,"lvl":10,"cnt":2},{"data":1000056,"lvl":10,"cnt":1},{"data":1000057,"lvl":10,"cnt":1},{"data":1000058,"lvl":10,"cnt":1},{"data":1000063,"lvl":10,"cnt":1},{"data":1000065,"lvl":5,"cnt":1},{"data":1000078,"lvl":8,"cnt":1},{"data":1000080,"lvl":1,"cnt":1},{"data":1000081,"lvl":5,"cnt":1},{"data":1000082,"lvl":6,"cnt":1}],"traps2":[{"data":12000010,"lvl":5,"cnt":6},{"data":12000011,"lvl":10,"cnt":5},{"data":12000013,"lvl":10,"cnt":6},{"data":12000014,"lvl":10,"cnt":4}],"decos2":[{"data":18000038,"cnt":4},{"data":18000042,"cnt":25},{"data":18000045,"cnt":2}],"obstacles2":[{"data":8000041,"cnt":3},{"data":8000049,"cnt":1},{"data":8000057,"cnt":1},{"data":8000058,"cnt":4},{"data":8000059,"cnt":1},{"data":8000091,"cnt":2},{"data":8000099,"cnt":1}],"units2":[{"data":4000031,"lvl":20},{"data":4000032,"lvl":20},{"data":4000033,"lvl":17},{"data":4000034,"lvl":20},{"data":4000035,"lvl":20},{"data":4000036,"lvl":20},{"data":4000037,"lvl":20},{"data":4000038,"lvl":19,"timer":250881},{"data":4000041,"lvl":20},{"data":4000042,"lvl":20},{"data":4000070,"lvl":20},{"data":4000106,"lvl":20}],"heroes2":[{"data":28000003,"lvl":35},{"data":28000005,"lvl":35}],"skins2":[52000153],"building_variants2":[],"sceneries2":[],"emotes":[126000000,126000001,126000002,126000003,126000004],"boosts":{}};
-const NAMES = {
-  1000000:'Army Camp',1000001:'Town Hall',1000002:'Elixir Collector',1000003:'Elixir Storage',1000004:'Gold Mine',1000005:'Gold Storage',
-  1000006:'Barracks',1000007:'Laboratory',1000008:'Cannon',1000009:'Archer Tower',1000010:'Wall',1000011:'Wizard Tower',1000012:'Air Defense',
-  1000013:'Mortar',1000014:'Clan Castle',1000015:"Builder's Hut",1000019:'Hidden Tesla',1000020:'Spell Factory',1000021:'X-Bow',
-  1000023:'Dark Elixir Drill',1000024:'Dark Elixir Storage',1000026:'Dark Barracks',1000027:'Inferno Tower',1000028:'Air Sweeper',
-  1000029:'Dark Spell Factory',1000031:'Eagle Artillery',1000032:'Bomb Tower',1000059:'Workshop',1000067:'Scattershot',1000068:'Pet House',
-  1000070:'Blacksmith',1000071:'Hero Hall',1000072:'Spell Tower',1000077:'Monolith',1000079:'Multi-Gear Tower',1000084:'Multi-Archer Tower',
-  1000085:'Ricochet Cannon',1000086:'Revenge Tower',1000089:'Firespitter',1000097:'Crafting Station',1000102:'Super Wizard Tower',
-  12000000:'Bomb',12000001:'Spring Trap',12000002:'Giant Bomb',12000005:'Air Bomb',12000006:'Seeking Air Mine',12000008:'Skeleton Trap',
-  12000016:'Tornado Trap',12000020:'Giga Bomb',
-  28000000:'Barbarian King',28000001:'Archer Queen',28000002:'Grand Warden',28000004:'Royal Champion',28000006:'Minion Prince',28000007:'Dragon Duke',
-  73000000:'L.A.S.S.I',73000001:'Electro Owl',73000002:'Mighty Yak',73000003:'Unicorn',73000004:'Phoenix',73000007:'Poison Lizard',
-  73000008:'Diggy',73000009:'Frosty',73000010:'Spirit Fox',73000011:'Angry Jelly',73000016:'Sneezy',73000017:'Greedy Raven',
-  107000000:'Longshot',107000001:'Smasher',107000008:'Logger',1000105:'Guardian Shrine',1000106:'Squad Barracks',1000107:'Spiky Tower',1000108:'Firecracker Tower',
-  4000000:'Barbarian',4000001:'Archer',4000002:'Goblin',4000003:'Giant',4000004:'Wall Breaker',4000005:'Balloon',4000006:'Wizard',
-  4000007:'Healer',4000008:'Dragon',4000009:'P.E.K.K.A',4000010:'Minion',4000011:'Hog Rider',4000012:'Valkyrie',4000013:'Golem',
-  4000015:'Witch',4000017:'Lava Hound',4000022:'Bowler',4000023:'Baby Dragon',4000024:'Miner',4000053:'Yeti',4000058:'Ice Golem',
-  4000059:'Electro Dragon',4000065:'Dragon Rider',4000082:'Headhunter',4000095:'Electro Titan',4000097:'Apprentice Warden',
-  4000109:'Ruin Witch',4000110:'Root Rider',4000123:'Druid',4000132:'Thrower',4000150:'Furnace',4000177:'Meteor Golem',
-  4000051:'Wall Wrecker',4000052:'Battle Blimp',4000062:'Stone Slammer',4000075:'Siege Barracks',4000087:'Log Launcher',
-  4000091:'Flame Flinger',4000092:'Battle Drill',4000135:'Troop Launcher',4000188:'Sky Wagon',
-  26000000:'Lightning Spell',26000001:'Healing Spell',26000002:'Rage Spell',26000003:'Jump Spell',26000005:'Freeze Spell',
-  26000009:'Poison Spell',26000010:'Earthquake Spell',26000011:'Haste Spell',26000016:'Clone Spell',26000017:'Skeleton Spell',
-  26000028:'Bat Spell',26000035:'Invisibility Spell',26000053:'Recall Spell',26000070:'Overgrowth Spell',26000098:'Revive Spell',
-  26000109:'Ice Block Spell',26000120:'Totem Spell',26000123:'Angry Spell'
-};
-Object.assign(NAMES,{1000105:'Guardian Shrine',1000106:'Squad Barracks',1000107:'Spiky Tower',1000108:'Firecracker Tower'});
+/* ================= SETTINGS ================= */
+const GP=0.83, H=36e5, D=864e5;          /* 17% off time and cost (Gold Pass builder boost) */
+const SLEEP=[1,8];                        /* no starts 1 AM to 8 AM */
+const BUILDERS=6, HEROES_AT_ONCE=2;
+const RES_PER_WEEK=3, POTION_GAIN_H=23;   /* free Research Potions a week, extra lab hours each */
+const WALL=1000010, WALL_MAX=20, WALL_COST=10e6;
 
-/* Lanes. Item: [name, base days, currency g/e/d, base cost, export id, level it goes to, est?]
-   A running job is matched to its item by export id and level. */
-const LANES_MAIN=[
-  {id:'b1',name:'Builder 1',kind:'b',q:[
-    ['Spiky Tower #1 level 2',15.5,'d',510e3,1000107,2],
-    ['Smasher 6',11,'g',22e6,107000001,6],
-    ['Smasher 7',12,'g',24e6,107000001,7]]},
-  {id:'b2',name:'Builder 2',kind:'b',q:[
-    ['Firecracker Tower #1',14.5,'g',31e6,1000108,1],
-    ['Spell Factory 10',10.5,'e',18.5e6,1000020,10],
-    ['Air Defense 17 #1',14,'g',28.5e6,1000012,17]]},
-  {id:'b3',name:'Builder 3 · hero',kind:'b',q:[
-    ['Hero Hall 13',15.5,'e',30.5e6,1000071,13],
-    ['Royal Champion 56',8,'d',440e3,28000004,56],
-    ['Royal Champion 57',8,'d',450e3,28000004,57],
-    ['Royal Champion 58',8,'d',460e3,28000004,58],
-    ['Royal Champion 59',8,'d',470e3,28000004,59],
-    ['Royal Champion 60',8,'d',480e3,28000004,60],
-    ['Archer Queen 111',8,'d',460e3,28000001,111],
-    ['Archer Queen 112',8,'d',470e3,28000001,112],
-    ['Archer Queen 113',8,'d',480e3,28000001,113],
-    ['Archer Queen 114',8,'d',490e3,28000001,114],
-    ['Archer Queen 115',8,'d',500e3,28000001,115],]},
-  {id:'b4',name:'Builder 4',kind:'b',q:[
-    ['Multi-Gear Tower 4',14.5,'g',30e6,1000079,4],
-    ['X-Bow 14 #1',14,'g',28e6,1000021,14],
-    ['X-Bow 14 #2',14,'g',28e6,1000021,14]]},
-  {id:'b5',name:'Builder 5',kind:'b',q:[
-    ['Firecracker Tower #2',14.5,'g',31e6,1000108,1],
-    ['Firecracker Tower #1 level 2',15,'g',32e6,1000108,2],
-    ['Hidden Tesla 18 #1',14,'g',27.5e6,1000019,18]]},
-  {id:'b6',name:'Builder 6 · hero',kind:'b',q:[
-    ['Spiky Tower #2',15,'d',500e3,1000107,1],
-    ['Minion Prince 96',8,'d',410e3,28000006,96],
-    ['Minion Prince 97',8,'d',420e3,28000006,97],
-    ['Minion Prince 98',8,'d',430e3,28000006,98],
-    ['Minion Prince 99',8,'d',440e3,28000006,99],
-    ['Minion Prince 100',8,'d',450e3,28000006,100],
-    ['Barbarian King 111',8,'d',460e3,28000000,111],
-    ['Barbarian King 112',8,'d',470e3,28000000,112],
-    ['Barbarian King 113',8,'d',480e3,28000000,113],
-    ['Barbarian King 114',8,'d',490e3,28000000,114],
-    ['Barbarian King 115',8,'d',500e3,28000000,115],]},
-  {id:'lab',name:'Laboratory',kind:'lab',q:[
-    ['Dragon Rider 7',15.5,'e',30.5e6,4000065,7],
-    ['Electro Dragon 10',15.5,'e',31e6,4000059,10],
-    ['Heroic Spell 2',13,'e',21e6,null,null],
-    ['Heroic Spell 3',14,'e',25.5e6,null,null],
-    ['Heroic Spell 4',15.5,'e',32e6,null,null],
-    ['Balloon 14',14.5,'e',28e6,4000005,14],
-    ['Baby Dragon 13',14.5,'e',28e6,4000023,13],
-    ['Dragon Squad 2',14,'e',29.5e6,null,null],
-    ['Baby Dragon Squad 2',13,'e',27.5e6,null,null]]},
-  {id:'pet',name:'Pet House',kind:'pet',q:[
-    ['Angry Jelly 11',8,'d',300e3,73000011,11,1],
-    ['Angry Jelly 12',8,'d',310e3,73000011,12,1],
-    ['Angry Jelly 13',8,'d',320e3,73000011,13,1],
-    ['Angry Jelly 14',8,'d',330e3,73000011,14,1],
-    ['Angry Jelly 15',8,'d',340e3,73000011,15,1]]},
-];
-/* Things that must finish before a step can start */
-const GATES_MAIN=[
-  {need:[1000071,13],label:'Hero Hall 13',test:(L,s)=>/^(Barbarian King|Archer Queen|Grand Warden|Royal Champion|Minion Prince|Dragon Duke) /.test(s[0])},
-  {need:[1000020,10],label:'Spell Factory 10',test:(L,s)=>/^Heroic Spell/.test(s[0])},
-];
-/* Not in a lane yet. [name, base days total, currency, base cost total, note] */
-const BACKLOG_B_MAIN=[
-  ['Grand Warden 86 to 90',40,'e',151e6,'Third hero, after RC and Minion Prince'],
-  ['Spiky Tower #2 level 2',15.5,'d',510e3,''],
-  ['Firecracker Tower #2 level 2',15,'g',32e6,''],
-  ['Air Defense 17 (x3 more)',42,'g',85.5e6,'14d each'],
-  ['Hidden Tesla 18 (x4 more)',56,'g',110e6,'14d each'],
-  ['X-Bow 14 (#3 and #4)',28,'g',56e6,'14d each'],
-  ['Air Defense #5 to 17',75,'g',null,'Level 2 now. Estimate'],
-  ['Multi-Archer Tower 5 (x3)',43.5,'g',87e6,'14d 12h each'],
-  ['Ricochet Cannon 5 (x3)',42,'g',84e6,'14d each'],
-  ["Builder's Hut 9 (x5)",70,'g',130e6,'14d each'],
-  ['Smasher 8 to 10',42,'g',84e6,'Right after a war'],
-  ['Squad Barracks 2 to 12',96.5,'e',151.8e6,'Every level to go'],
-  ['Gold Storage 20 (x4)',44,'e',72e6,'Only if a cost won\'t fit'],
-  ['Elixir Storage 20 (x4)',44,'g',72e6,'Only if a cost won\'t fit'],
-  ['Dark Elixir Storage 14',13,'e',24e6,''],
-  ['Gold Mines 18 (x7)',21,'e',59.5e6,''],
-  ['Elixir Collectors 18 (x7)',21,'g',59.5e6,''],
-  ['Dark Elixir Drills to 12 (x3)',29.5,'e',57.5e6,'Two need 11 first'],
-  ['Spring Traps to 14 (x10)',156,'g',279e6,'Partly estimated'],
-  ['Air Bombs to 14 (x8)',152,'g',245e6,'Partly estimated'],
-  ['Skeleton Traps to 6 (x4)',50,'g',98e6,''],
-  ['TH18 traps: Giant Bombs, Air Mines, Bombs',179.5,'g',304e6,'Filler'],
-  ['Dragon Duke 26 to 30',40,'d',2.35e6,'Last, not in your army'],
-  ['Walls to 20 (147 left)',0,'g',1470e6,'Instant, 10M each'],
-];
-const BACKLOG_L_MAIN=[
-  ['Lightning 14, Healing 13',28.5,'e',55e6,''],
-  ['Poison 13, Haste 8, Bat 9',44,'d',1.325e6,''],
-  ['Flame Flinger 6',15,'e',29e6,''],
-  ['Hog 16, Golem 16, Minion 15, Valkyrie 13, Lava Hound 9',74.5,'d',2.25e6,''],
-  ['Witch 9, Bowler 11, Headhunter 5, Druid 7, Ruin Witch 5',78.5,'d',2.415e6,''],
-  ['Barbarian 14, Giant 15, Goblin 11, Wall Breaker 15, Wizard 15',67,'e',126.5e6,'Archer 15 is done; Wizard 15 unlocks Wizard Hall'],
-  ['Healer 12, P.E.K.K.A 14, Miner 13, Yeti 9, Electro Titan 6, Root Rider 5, Thrower 5, Meteor Golem 4',124,'e',243.5e6,''],
-  ['Other squads to level 3',294.5,'e',469.5e6,'Plus 2.65M DE',true],
-];
-const ITEMS_MAIN=[
-  ['Book of Fighting',1,'Electro Dragon 10'],
-  ['Book of Spells',1,'Heroic Spell 4 (longest)'],
-  ['Book of Heroes',1,'Royal Champion 56 on Nov 27'],
-  ['Book of Building',0,'Used'],
-  ['Hammer of Fighting',1,'A long lab job'],
-  ['Research Potion',4,'Long lab jobs'],
-  ['Builder Potion',0,'Stack on long starts'],
-  ['Hero Potion',11,'Expiring, use on attacks'],
-  ['Power Potion',4,''],
-  ['Training Potion',10,'Over the cap'],
-  ['Resource Potion',3,''],
-  ['Pet Potion',2,''],
-  ['Rune of Gold',1,'Firecracker L2 or X-Bow'],
-  ['Rune of Elixir',1,'Spell Factory 10 or research'],
-  ['Wall Ring',3,'Level 20 walls'],
-  ['Shovel of Obstacles',2,''],
-];
+/* ================= EXPORTS (built in) ================= */
+const BAKED_MAIN={"tag":"#88RJQPR0P","timestamp":1797783683,"helpers":[{"data":93000000,"lvl":5,"helper_cooldown":71608},{"data":93000001,"lvl":1,"helper_cooldown":71608},{"data":93000002,"lvl":1},{"data":93000003,"lvl":1}],"guardians":[{"data":107000000,"lvl":5},{"data":107000001,"lvl":5},{"data":107000008,"lvl":1}],"buildings":[{"data":1000001,"lvl":19,"building_variant":119000001},{"data":1000013,"lvl":18,"gear_up":1},{"data":1000084,"lvl":4,"timer":352107,"helper_recurrent":true},{"data":1000084,"lvl":4,"timer":442116},{"data":1000085,"lvl":4,"timer":59733},{"data":1000084,"lvl":4,"timer":365425},{"data":1000097,"types":[{"data":103000011,"modules":[{"data":102000033,"lvl":1},{"data":102000034,"lvl":1},{"data":102000035,"lvl":1}]},{"data":103000012,"modules":[{"data":102000036,"lvl":1},{"data":102000037,"lvl":1},{"data":102000038,"lvl":1}]},{"data":103000013,"modules":[{"data":102000039,"lvl":1},{"data":102000040,"lvl":1},{"data":102000041,"lvl":1}]}]},{"data":1000106,"lvl":7,"timer":361162},{"data":1000012,"lvl":12,"timer":51597},{"data":1000000,"lvl":14,"cnt":4},{"data":1000002,"lvl":17,"cnt":7},{"data":1000003,"lvl":19,"cnt":4},{"data":1000004,"lvl":17,"cnt":7},{"data":1000005,"lvl":19,"cnt":4},{"data":1000006,"lvl":19,"cnt":1},{"data":1000007,"lvl":17,"cnt":1},{"data":1000010,"lvl":19,"cnt":321},{"data":1000010,"lvl":20,"cnt":29},{"data":1000011,"lvl":17,"cnt":2},{"data":1000012,"lvl":16,"cnt":4},{"data":1000013,"lvl":18,"cnt":3},{"data":1000014,"lvl":15,"cnt":1},{"data":1000015,"lvl":8,"cnt":5},{"data":1000019,"lvl":17,"cnt":5},{"data":1000020,"lvl":10,"cnt":1},{"data":1000021,"lvl":14,"cnt":4},{"data":1000023,"lvl":10,"cnt":2},{"data":1000023,"lvl":11,"cnt":1},{"data":1000024,"lvl":13,"cnt":1},{"data":1000026,"lvl":13,"cnt":1},{"data":1000027,"lvl":12,"cnt":3},{"data":1000028,"lvl":7,"cnt":2},{"data":1000029,"lvl":8,"cnt":1},{"data":1000032,"lvl":13,"cnt":2},{"data":1000059,"lvl":9,"cnt":1},{"data":1000064,"lvl":1,"cnt":1},{"data":1000068,"lvl":12,"cnt":1},{"data":1000070,"lvl":10,"cnt":1},{"data":1000071,"lvl":13,"cnt":1},{"data":1000072,"lvl":4,"cnt":2},{"data":1000077,"lvl":5,"cnt":1},{"data":1000079,"lvl":4,"cnt":1},{"data":1000085,"lvl":5,"cnt":2},{"data":1000086,"lvl":2,"cnt":1},{"data":1000089,"lvl":3,"cnt":2},{"data":1000093,"lvl":1,"cnt":1},{"data":1000102,"lvl":2,"cnt":2},{"data":1000105,"lvl":1,"cnt":1},{"data":1000107,"lvl":2,"cnt":2},{"data":1000108,"lvl":2,"cnt":2}],"traps":[{"data":12000000,"lvl":13,"cnt":8},{"data":12000001,"lvl":1,"cnt":1},{"data":12000001,"lvl":12,"cnt":9},{"data":12000002,"lvl":11,"cnt":8},{"data":12000005,"lvl":4,"cnt":1},{"data":12000005,"lvl":12,"cnt":7},{"data":12000006,"lvl":7,"cnt":7},{"data":12000006,"lvl":8,"cnt":2},{"data":12000008,"lvl":4,"cnt":2},{"data":12000008,"lvl":5,"cnt":2},{"data":12000016,"lvl":3,"cnt":1},{"data":12000020,"lvl":4,"cnt":1}],"decos":[{"data":18000000,"cnt":1},{"data":18000001,"cnt":4},{"data":18000003,"cnt":1},{"data":18000005,"cnt":4},{"data":18000006,"cnt":4},{"data":18000007,"cnt":1},{"data":18000008,"cnt":1},{"data":18000009,"cnt":1},{"data":18000010,"cnt":1},{"data":18000033,"cnt":1},{"data":18000037,"cnt":1},{"data":18000060,"cnt":1},{"data":18000063,"cnt":1},{"data":18000064,"cnt":2},{"data":18000065,"cnt":1},{"data":18000067,"cnt":1},{"data":18000069,"cnt":1},{"data":18000070,"cnt":1},{"data":18000071,"cnt":1},{"data":18000072,"cnt":1},{"data":18000090,"cnt":1},{"data":18000103,"cnt":1},{"data":18000126,"cnt":1},{"data":18000127,"cnt":1},{"data":18000130,"cnt":1},{"data":18000135,"cnt":1},{"data":18000136,"cnt":1},{"data":18000137,"cnt":1},{"data":18000138,"cnt":1},{"data":18000140,"cnt":1},{"data":18000141,"cnt":1},{"data":18000155,"cnt":1},{"data":18000157,"cnt":1},{"data":18000162,"cnt":1},{"data":18000165,"cnt":1},{"data":18000166,"cnt":1},{"data":18000171,"cnt":1},{"data":18000172,"cnt":1},{"data":18000178,"cnt":1},{"data":18000184,"cnt":1},{"data":18000185,"cnt":1},{"data":18000190,"cnt":1},{"data":18000192,"cnt":1},{"data":18000193,"cnt":1},{"data":18000196,"cnt":1},{"data":18000199,"cnt":1},{"data":18000251,"cnt":1}],"obstacles":[{"data":8000010,"cnt":1},{"data":8000013,"cnt":1},{"data":8000088,"cnt":1},{"data":8000089,"cnt":3},{"data":8000090,"cnt":2},{"data":8000108,"cnt":1},{"data":8000116,"cnt":1},{"data":8000117,"cnt":2},{"data":8000127,"cnt":3},{"data":8000128,"cnt":1},{"data":8000129,"cnt":2},{"data":8000131,"cnt":2},{"data":8000133,"cnt":1},{"data":8000135,"cnt":1},{"data":8000136,"cnt":1},{"data":8000137,"cnt":1},{"data":8000138,"cnt":2},{"data":8000139,"cnt":1},{"data":8000140,"cnt":1}],"units":[{"data":4000000,"lvl":13},{"data":4000001,"lvl":15},{"data":4000002,"lvl":10},{"data":4000003,"lvl":14},{"data":4000004,"lvl":14},{"data":4000005,"lvl":14},{"data":4000006,"lvl":14},{"data":4000007,"lvl":12},{"data":4000008,"lvl":14},{"data":4000009,"lvl":13},{"data":4000010,"lvl":14},{"data":4000011,"lvl":15},{"data":4000012,"lvl":12},{"data":4000013,"lvl":15},{"data":4000015,"lvl":9},{"data":4000017,"lvl":8},{"data":4000022,"lvl":11},{"data":4000023,"lvl":12},{"data":4000024,"lvl":12},{"data":4000053,"lvl":9},{"data":4000058,"lvl":9},{"data":4000059,"lvl":9},{"data":4000065,"lvl":7},{"data":4000082,"lvl":4},{"data":4000095,"lvl":5},{"data":4000097,"lvl":4},{"data":4000109,"lvl":5},{"data":4000110,"lvl":4},{"data":4000123,"lvl":6},{"data":4000132,"lvl":5},{"data":4000150,"lvl":4},{"data":4000177,"lvl":3},{"data":4000195,"lvl":2},{"data":4000196,"lvl":1},{"data":4000197,"lvl":1},{"data":4000198,"lvl":1},{"data":4000199,"lvl":3},{"data":4000200,"lvl":1},{"data":4000201,"lvl":1}],"siege_machines":[{"data":4000051,"lvl":6},{"data":4000052,"lvl":6},{"data":4000062,"lvl":6},{"data":4000075,"lvl":6},{"data":4000087,"lvl":6},{"data":4000091,"lvl":5},{"data":4000092,"lvl":6},{"data":4000135,"lvl":4},{"data":4000188,"lvl":4}],"heroes":[{"data":28000000,"lvl":110},{"data":28000001,"lvl":110},{"data":28000002,"lvl":88},{"data":28000004,"lvl":55},{"data":28000006,"lvl":95},{"data":28000007,"lvl":27}],"spells":[{"data":26000000,"lvl":13},{"data":26000001,"lvl":13},{"data":26000002,"lvl":7},{"data":26000003,"lvl":5},{"data":26000005,"lvl":8},{"data":26000009,"lvl":13},{"data":26000010,"lvl":8},{"data":26000011,"lvl":7},{"data":26000016,"lvl":9},{"data":26000017,"lvl":8},{"data":26000028,"lvl":8},{"data":26000035,"lvl":4},{"data":26000053,"lvl":7},{"data":26000070,"lvl":5},{"data":26000098,"lvl":5},{"data":26000109,"lvl":6},{"data":26000120,"lvl":5},{"data":26000123,"lvl":4},{"data":26000153,"lvl":2,"timer":278364,"helper_recurrent":true}],"pets":[{"data":73000000,"lvl":15},{"data":73000001,"lvl":15},{"data":73000002,"lvl":15},{"data":73000003,"lvl":15},{"data":73000004,"lvl":10},{"data":73000007,"lvl":15},{"data":73000008,"lvl":15},{"data":73000009,"lvl":15},{"data":73000010,"lvl":10},{"data":73000011,"lvl":15},{"data":73000016,"lvl":10},{"data":73000017,"lvl":10}],"equipment":[{"data":90000000,"lvl":14},{"data":90000001,"lvl":18},{"data":90000002,"lvl":14},{"data":90000003,"lvl":14},{"data":90000004,"lvl":18},{"data":90000005,"lvl":18},{"data":90000006,"lvl":18},{"data":90000007,"lvl":14},{"data":90000008,"lvl":18},{"data":90000009,"lvl":18},{"data":90000010,"lvl":20},{"data":90000011,"lvl":18},{"data":90000012,"lvl":18},{"data":90000013,"lvl":27},{"data":90000014,"lvl":27},{"data":90000015,"lvl":23},{"data":90000016,"lvl":1},{"data":90000017,"lvl":18},{"data":90000019,"lvl":27},{"data":90000020,"lvl":18},{"data":90000022,"lvl":23},{"data":90000024,"lvl":18},{"data":90000032,"lvl":8},{"data":90000034,"lvl":18},{"data":90000035,"lvl":27},{"data":90000039,"lvl":20},{"data":90000040,"lvl":27},{"data":90000041,"lvl":17},{"data":90000042,"lvl":18},{"data":90000043,"lvl":18},{"data":90000044,"lvl":11},{"data":90000047,"lvl":8},{"data":90000048,"lvl":14},{"data":90000049,"lvl":26},{"data":90000050,"lvl":20},{"data":90000051,"lvl":2},{"data":90000052,"lvl":18},{"data":90000053,"lvl":26},{"data":90000056,"lvl":14},{"data":90000057,"lvl":3},{"data":90000059,"lvl":18},{"data":90000060,"lvl":17},{"data":90000061,"lvl":1},{"data":90000062,"lvl":1},{"data":90000063,"lvl":23}],"house_parts":[82000000,82000001,82000002,82000003,82000004,82000006,82000008,82000009,82000010,82000011,82000013,82000014,82000015,82000016,82000017,82000020,82000022,82000025,82000029,82000031,82000032,82000045,82000046,82000048,82000049,82000052,82000053,82000055,82000058,82000059,82000060,82000061,82000062,82000063,82000064,82000066,82000067,82000081,82000082,82000084,82000087,82000088,82000089,82000090,82000092,82000094],"skins":[52000020,52000004,52000012,52000015,52000025,52000063,52000055,52000056,52000065,52000039,52000051,52000067,52000041,52000097,52000090,52000092,52000122,52000105,52000126,52000120,52000136,52000128,52000141,52000174,52000060,52000131,52000150,52000194,52000210,52000022,52000176,52000198,52000253,52000215,52000181,52000238,52000023,52000183,52000258,52000099,52000220,52000206,52000005,52000264,52000226,52000248,52000292,52000320,52000270,52000331,52000304,52000337,52000349,52000371,52000389],"building_variants":[119000001,119000002],"sceneries":[60000015,60000034,60000017,60000014,60000035,60000059,60000064,60000066,60000072,60000073,60000069,60000078],"buildings2":[{"data":1000033,"lvl":4,"cnt":39},{"data":1000033,"lvl":5,"cnt":134},{"data":1000033,"lvl":9,"cnt":2},{"data":1000033,"lvl":10,"cnt":5},{"data":1000034,"lvl":10,"cnt":1},{"data":1000035,"lvl":10,"cnt":3},{"data":1000036,"lvl":10,"cnt":2},{"data":1000037,"lvl":10,"cnt":3},{"data":1000038,"lvl":10,"cnt":2},{"data":1000039,"lvl":10,"cnt":1},{"data":1000040,"lvl":12,"cnt":1},{"data":1000041,"lvl":10,"cnt":3},{"data":1000042,"lvl":1,"cnt":6},{"data":1000043,"lvl":10,"cnt":3},{"data":1000044,"lvl":10,"cnt":3},{"data":1000045,"lvl":10,"cnt":1},{"data":1000046,"lvl":10,"cnt":1},{"data":1000048,"lvl":10,"cnt":3},{"data":1000049,"lvl":1,"cnt":2},{"data":1000050,"lvl":8,"cnt":2},{"data":1000050,"lvl":10,"cnt":3},{"data":1000051,"lvl":10,"cnt":1},{"data":1000052,"lvl":10,"cnt":1},{"data":1000053,"lvl":1,"cnt":1},{"data":1000054,"lvl":10,"cnt":1},{"data":1000055,"lvl":10,"cnt":2},{"data":1000056,"lvl":10,"cnt":1},{"data":1000057,"lvl":10,"cnt":1},{"data":1000058,"lvl":10,"cnt":1},{"data":1000063,"lvl":10,"cnt":1},{"data":1000065,"lvl":5,"cnt":1},{"data":1000078,"lvl":9,"cnt":1},{"data":1000080,"lvl":1,"cnt":1},{"data":1000081,"lvl":5,"cnt":1},{"data":1000082,"lvl":6,"cnt":1}],"traps2":[{"data":12000010,"lvl":5,"cnt":6},{"data":12000011,"lvl":10,"cnt":5},{"data":12000013,"lvl":10,"cnt":6},{"data":12000014,"lvl":10,"cnt":4}],"decos2":[{"data":18000038,"cnt":4},{"data":18000042,"cnt":25},{"data":18000045,"cnt":2}],"obstacles2":[{"data":8000049,"cnt":1},{"data":8000056,"cnt":1},{"data":8000057,"cnt":2},{"data":8000058,"cnt":3},{"data":8000059,"cnt":3},{"data":8000091,"cnt":4},{"data":8000092,"cnt":1},{"data":8000097,"cnt":2},{"data":8000098,"cnt":2},{"data":8000099,"cnt":1},{"data":8000100,"cnt":4},{"data":8000101,"cnt":2}],"units2":[{"data":4000031,"lvl":20},{"data":4000032,"lvl":20},{"data":4000033,"lvl":20},{"data":4000034,"lvl":20},{"data":4000035,"lvl":20},{"data":4000036,"lvl":20},{"data":4000037,"lvl":20},{"data":4000038,"lvl":20},{"data":4000041,"lvl":20},{"data":4000042,"lvl":20},{"data":4000070,"lvl":20},{"data":4000106,"lvl":20}],"heroes2":[{"data":28000003,"lvl":35},{"data":28000005,"lvl":35}],"skins2":[52000153],"building_variants2":[],"sceneries2":[],"emotes":[126000000,126000001,126000002,126000003,126000004],"boosts":{}};
+const BAKED_ALT={"tag":"#9ULLC0CYV","timestamp":1797783612,"helpers":[{"data":93000000,"lvl":8,"helper_cooldown":75865},{"data":93000001,"lvl":12,"helper_cooldown":75865},{"data":93000002,"lvl":7},{"data":93000003,"lvl":1,"helper_cooldown":75865}],"guardians":[{"data":107000000,"lvl":5},{"data":107000001,"lvl":5},{"data":107000008,"lvl":5}],"buildings":[{"data":1000001,"lvl":19,"building_variant":119000001},{"data":1000015,"lvl":8,"timer":964711},{"data":1000015,"lvl":8,"timer":806236,"helper_timer":3159,"helper_recurrent":true},{"data":1000013,"lvl":18,"gear_up":1,"supercharge":2},{"data":1000015,"lvl":8,"timer":454390},{"data":1000070,"lvl":10,"timer":558967},{"data":1000097,"types":[{"data":103000011,"modules":[{"data":102000033,"lvl":10},{"data":102000034,"lvl":10},{"data":102000035,"lvl":10}]},{"data":103000012,"modules":[{"data":102000036,"lvl":10},{"data":102000037,"lvl":10},{"data":102000038,"lvl":10}]},{"data":103000013,"modules":[{"data":102000039,"lvl":10},{"data":102000040,"lvl":10},{"data":102000041,"lvl":10}]}]},{"data":1000106,"lvl":6,"timer":502775},{"data":1000012,"lvl":9,"timer":222734},{"data":1000000,"lvl":14,"cnt":4},{"data":1000002,"lvl":17,"cnt":7},{"data":1000003,"lvl":19,"cnt":4},{"data":1000004,"lvl":17,"cnt":7},{"data":1000005,"lvl":19,"cnt":4},{"data":1000006,"lvl":19,"cnt":1},{"data":1000007,"lvl":17,"cnt":1},{"data":1000010,"lvl":19,"cnt":316},{"data":1000010,"lvl":20,"cnt":34},{"data":1000011,"lvl":17,"cnt":2},{"data":1000012,"lvl":16,"cnt":4},{"data":1000013,"lvl":18,"cnt":3,"supercharge":2},{"data":1000014,"lvl":15,"cnt":1},{"data":1000015,"lvl":8,"cnt":1},{"data":1000015,"lvl":9,"cnt":1},{"data":1000019,"lvl":17,"cnt":5},{"data":1000020,"lvl":10,"cnt":1},{"data":1000021,"lvl":14,"cnt":4},{"data":1000023,"lvl":11,"cnt":3},{"data":1000024,"lvl":13,"cnt":1},{"data":1000026,"lvl":13,"cnt":1},{"data":1000027,"lvl":12,"cnt":3,"supercharge":2},{"data":1000028,"lvl":7,"cnt":2},{"data":1000029,"lvl":8,"cnt":1},{"data":1000032,"lvl":13,"cnt":2,"supercharge":2},{"data":1000059,"lvl":9,"cnt":1},{"data":1000064,"lvl":1,"cnt":1},{"data":1000068,"lvl":12,"cnt":1},{"data":1000071,"lvl":13,"cnt":1},{"data":1000072,"lvl":4,"cnt":2},{"data":1000077,"lvl":5,"cnt":1,"supercharge":2},{"data":1000079,"lvl":4,"cnt":1},{"data":1000084,"lvl":5,"cnt":3},{"data":1000085,"lvl":5,"cnt":3},{"data":1000086,"lvl":2,"cnt":1,"supercharge":2},{"data":1000089,"lvl":3,"cnt":2,"supercharge":2},{"data":1000093,"lvl":1,"cnt":1},{"data":1000102,"lvl":2,"cnt":2,"supercharge":2},{"data":1000105,"lvl":1,"cnt":1},{"data":1000107,"lvl":1,"cnt":2},{"data":1000108,"lvl":2,"cnt":2}],"traps":[{"data":12000000,"lvl":14,"cnt":8},{"data":12000001,"lvl":5,"cnt":1},{"data":12000001,"lvl":13,"cnt":9},{"data":12000002,"lvl":12,"cnt":8},{"data":12000005,"lvl":13,"cnt":8},{"data":12000006,"lvl":8,"cnt":9},{"data":12000008,"lvl":5,"cnt":4},{"data":12000016,"lvl":3,"cnt":1},{"data":12000020,"lvl":4,"cnt":1}],"decos":[{"data":18000000,"cnt":1},{"data":18000001,"cnt":4},{"data":18000003,"cnt":1},{"data":18000005,"cnt":4},{"data":18000006,"cnt":4},{"data":18000007,"cnt":1},{"data":18000008,"cnt":1},{"data":18000009,"cnt":1},{"data":18000010,"cnt":1},{"data":18000033,"cnt":1},{"data":18000037,"cnt":1},{"data":18000048,"cnt":1},{"data":18000050,"cnt":1},{"data":18000051,"cnt":1},{"data":18000059,"cnt":1},{"data":18000060,"cnt":1},{"data":18000063,"cnt":1},{"data":18000064,"cnt":1},{"data":18000065,"cnt":1},{"data":18000067,"cnt":2},{"data":18000068,"cnt":1},{"data":18000069,"cnt":1},{"data":18000070,"cnt":1},{"data":18000071,"cnt":1},{"data":18000072,"cnt":1},{"data":18000074,"cnt":1},{"data":18000079,"cnt":1},{"data":18000090,"cnt":1},{"data":18000100,"cnt":1},{"data":18000101,"cnt":1},{"data":18000103,"cnt":1},{"data":18000109,"cnt":2},{"data":18000114,"cnt":1},{"data":18000115,"cnt":1},{"data":18000121,"cnt":1},{"data":18000122,"cnt":1},{"data":18000123,"cnt":1},{"data":18000126,"cnt":1},{"data":18000129,"cnt":1},{"data":18000130,"cnt":1},{"data":18000132,"cnt":1},{"data":18000133,"cnt":1},{"data":18000134,"cnt":1},{"data":18000135,"cnt":1},{"data":18000136,"cnt":1},{"data":18000138,"cnt":2},{"data":18000140,"cnt":1},{"data":18000141,"cnt":1},{"data":18000143,"cnt":1},{"data":18000148,"cnt":1},{"data":18000155,"cnt":1},{"data":18000157,"cnt":1},{"data":18000162,"cnt":1},{"data":18000165,"cnt":1},{"data":18000166,"cnt":1},{"data":18000171,"cnt":1},{"data":18000172,"cnt":3},{"data":18000173,"cnt":1},{"data":18000178,"cnt":1},{"data":18000180,"cnt":1},{"data":18000184,"cnt":1},{"data":18000185,"cnt":1},{"data":18000186,"cnt":1},{"data":18000187,"cnt":1},{"data":18000188,"cnt":1},{"data":18000190,"cnt":1},{"data":18000191,"cnt":1},{"data":18000192,"cnt":1},{"data":18000193,"cnt":1},{"data":18000196,"cnt":1},{"data":18000199,"cnt":1},{"data":18000200,"cnt":1},{"data":18000204,"cnt":1},{"data":18000207,"cnt":1},{"data":18000208,"cnt":1},{"data":18000210,"cnt":1},{"data":18000211,"cnt":1},{"data":18000215,"cnt":1},{"data":18000216,"cnt":1},{"data":18000220,"cnt":1},{"data":18000226,"cnt":1},{"data":18000228,"cnt":1},{"data":18000230,"cnt":1},{"data":18000231,"cnt":1},{"data":18000233,"cnt":1},{"data":18000234,"cnt":1},{"data":18000235,"cnt":1},{"data":18000236,"cnt":1},{"data":18000237,"cnt":1},{"data":18000244,"cnt":1},{"data":18000245,"cnt":1},{"data":18000248,"cnt":1}],"obstacles":[{"data":8000007,"cnt":1},{"data":8000013,"cnt":1},{"data":8000040,"cnt":1},{"data":8000072,"cnt":1},{"data":8000082,"cnt":1},{"data":8000083,"cnt":1},{"data":8000084,"cnt":1},{"data":8000085,"cnt":1},{"data":8000086,"cnt":1},{"data":8000087,"cnt":1},{"data":8000088,"cnt":1},{"data":8000089,"cnt":1},{"data":8000108,"cnt":1},{"data":8000110,"cnt":1},{"data":8000111,"cnt":1},{"data":8000113,"cnt":1},{"data":8000115,"cnt":1},{"data":8000116,"cnt":1},{"data":8000117,"cnt":1},{"data":8000127,"cnt":1},{"data":8000129,"cnt":1},{"data":8000131,"cnt":1},{"data":8000135,"cnt":1},{"data":8000136,"cnt":1},{"data":8000137,"cnt":1},{"data":8000138,"cnt":1},{"data":8000139,"cnt":1},{"data":8000140,"cnt":1}],"units":[{"data":4000000,"lvl":13},{"data":4000001,"lvl":15},{"data":4000002,"lvl":10},{"data":4000003,"lvl":14},{"data":4000004,"lvl":14},{"data":4000005,"lvl":14},{"data":4000006,"lvl":14},{"data":4000007,"lvl":12},{"data":4000008,"lvl":14},{"data":4000009,"lvl":13},{"data":4000010,"lvl":14},{"data":4000011,"lvl":15},{"data":4000012,"lvl":12},{"data":4000013,"lvl":15},{"data":4000015,"lvl":8},{"data":4000017,"lvl":8},{"data":4000022,"lvl":11},{"data":4000023,"lvl":12},{"data":4000024,"lvl":12},{"data":4000053,"lvl":8},{"data":4000058,"lvl":9},{"data":4000059,"lvl":9,"timer":145760,"helper_recurrent":true},{"data":4000065,"lvl":7},{"data":4000082,"lvl":4},{"data":4000095,"lvl":5},{"data":4000097,"lvl":4},{"data":4000109,"lvl":5},{"data":4000110,"lvl":4},{"data":4000123,"lvl":6},{"data":4000132,"lvl":5},{"data":4000150,"lvl":4},{"data":4000177,"lvl":3},{"data":4000195,"lvl":1},{"data":4000196,"lvl":1},{"data":4000197,"lvl":1},{"data":4000198,"lvl":1},{"data":4000199,"lvl":1},{"data":4000200,"lvl":1}],"siege_machines":[{"data":4000051,"lvl":6},{"data":4000052,"lvl":6},{"data":4000062,"lvl":6},{"data":4000075,"lvl":6},{"data":4000087,"lvl":6},{"data":4000091,"lvl":5},{"data":4000092,"lvl":6},{"data":4000135,"lvl":4},{"data":4000188,"lvl":4}],"heroes":[{"data":28000000,"lvl":110},{"data":28000001,"lvl":110},{"data":28000002,"lvl":85},{"data":28000004,"lvl":57},{"data":28000006,"lvl":95},{"data":28000007,"lvl":30}],"spells":[{"data":26000000,"lvl":13},{"data":26000001,"lvl":12},{"data":26000002,"lvl":7},{"data":26000003,"lvl":5},{"data":26000005,"lvl":8},{"data":26000009,"lvl":13},{"data":26000010,"lvl":8},{"data":26000011,"lvl":7},{"data":26000016,"lvl":9},{"data":26000017,"lvl":8},{"data":26000028,"lvl":8},{"data":26000035,"lvl":4},{"data":26000053,"lvl":7},{"data":26000070,"lvl":5},{"data":26000098,"lvl":5},{"data":26000109,"lvl":6},{"data":26000120,"lvl":5},{"data":26000123,"lvl":4},{"data":26000153,"lvl":4}],"pets":[{"data":73000000,"lvl":15},{"data":73000001,"lvl":15},{"data":73000002,"lvl":15},{"data":73000003,"lvl":15},{"data":73000004,"lvl":10},{"data":73000007,"lvl":15},{"data":73000008,"lvl":15},{"data":73000009,"lvl":15},{"data":73000010,"lvl":10},{"data":73000011,"lvl":15},{"data":73000016,"lvl":10},{"data":73000017,"lvl":10}],"equipment":[{"data":90000000,"lvl":18},{"data":90000001,"lvl":18},{"data":90000002,"lvl":18},{"data":90000003,"lvl":18},{"data":90000004,"lvl":18},{"data":90000005,"lvl":18},{"data":90000006,"lvl":18},{"data":90000007,"lvl":18},{"data":90000008,"lvl":18},{"data":90000009,"lvl":18},{"data":90000010,"lvl":27},{"data":90000011,"lvl":18},{"data":90000012,"lvl":18},{"data":90000013,"lvl":27},{"data":90000014,"lvl":27},{"data":90000015,"lvl":27},{"data":90000016,"lvl":27},{"data":90000017,"lvl":18},{"data":90000019,"lvl":27},{"data":90000020,"lvl":18},{"data":90000022,"lvl":27},{"data":90000024,"lvl":18},{"data":90000032,"lvl":27},{"data":90000034,"lvl":18},{"data":90000035,"lvl":27},{"data":90000039,"lvl":27},{"data":90000040,"lvl":27},{"data":90000041,"lvl":27},{"data":90000042,"lvl":18},{"data":90000043,"lvl":18},{"data":90000044,"lvl":18},{"data":90000047,"lvl":18},{"data":90000048,"lvl":27},{"data":90000049,"lvl":27},{"data":90000050,"lvl":27},{"data":90000051,"lvl":27},{"data":90000052,"lvl":18},{"data":90000053,"lvl":27},{"data":90000056,"lvl":18},{"data":90000057,"lvl":18},{"data":90000059,"lvl":18},{"data":90000060,"lvl":27},{"data":90000061,"lvl":27},{"data":90000062,"lvl":1},{"data":90000063,"lvl":29}],"house_parts":[82000000,82000001,82000002,82000003,82000004,82000005,82000006,82000008,82000009,82000010,82000011,82000013,82000014,82000015,82000016,82000017,82000020,82000021,82000023,82000024,82000027,82000029,82000030,82000031,82000032,82000034,82000042,82000046,82000048,82000049,82000052,82000053,82000055,82000058,82000059,82000060,82000061,82000062,82000063,82000064,82000065,82000066,82000067,82000068,82000078,82000079,82000080,82000081,82000082,82000084,82000144,82000145,82000146,82000147,82000158,82000159,82000160,82000161],"skins":[52000015,52000004,52000020,52000055,52000032,52000101,52000143,52000126,52000120,52000136,52000128,52000024,52000194,52000210,52000253,52000106,52000075,52000133,52000116,52000060,52000095,52000215,52000005,52000180,52000181,52000238,52000256,52000202,52000183,52000090,52000258,52000175,52000131,52000220,52000259,52000241,52000091,52000185,52000205,52000206,52000176,52000243,52000222,52000261,52000207,52000208,52000306,52000053,52000296,52000343,52000264,52000027,52000345,52000248,52000289,52000299,52000266,52000346,52000292,52000320,52000270,52000331,52000304,52000293,52000291,52000348,52000070,52000319,52000330,52000269,52000303,52000349,52000379,52000294,52000322,52000350,52000301,52000353,52000122,52000268,52000334,52000355,52000337,52000371,52000389],"building_variants":[119000001,119000002],"sceneries":[60000013,60000052,60000007,60000020,60000069,60000063,60000078,60000079,60000023,60000081,60000082,60000085,60000087,60000088,60000092,60000093],"buildings2":[{"data":1000033,"lvl":10,"cnt":180},{"data":1000034,"lvl":10,"cnt":1},{"data":1000035,"lvl":10,"cnt":3},{"data":1000036,"lvl":10,"cnt":2},{"data":1000037,"lvl":10,"cnt":3},{"data":1000038,"lvl":10,"cnt":2},{"data":1000039,"lvl":10,"cnt":1},{"data":1000040,"lvl":12,"cnt":1},{"data":1000041,"lvl":10,"cnt":3},{"data":1000042,"lvl":1,"cnt":6},{"data":1000043,"lvl":10,"cnt":3},{"data":1000044,"lvl":10,"cnt":3},{"data":1000045,"lvl":10,"cnt":1},{"data":1000046,"lvl":10,"cnt":1},{"data":1000047,"lvl":1,"cnt":1},{"data":1000048,"lvl":10,"cnt":3},{"data":1000049,"lvl":1,"cnt":2},{"data":1000050,"lvl":10,"cnt":5},{"data":1000051,"lvl":10,"cnt":1},{"data":1000052,"lvl":10,"cnt":1},{"data":1000053,"lvl":1,"cnt":1},{"data":1000054,"lvl":10,"cnt":1},{"data":1000055,"lvl":10,"cnt":2},{"data":1000056,"lvl":10,"cnt":1},{"data":1000057,"lvl":10,"cnt":1},{"data":1000058,"lvl":10,"cnt":1},{"data":1000063,"lvl":10,"cnt":1},{"data":1000065,"lvl":5,"cnt":1},{"data":1000078,"lvl":10,"cnt":1},{"data":1000080,"lvl":1,"cnt":1},{"data":1000081,"lvl":5,"cnt":1},{"data":1000082,"lvl":6,"cnt":1}],"traps2":[{"data":12000010,"lvl":5,"cnt":6},{"data":12000011,"lvl":10,"cnt":5},{"data":12000013,"lvl":10,"cnt":6},{"data":12000014,"lvl":10,"cnt":4}],"decos2":[{"data":18000038,"cnt":4},{"data":18000039,"cnt":4},{"data":18000040,"cnt":4},{"data":18000041,"cnt":1},{"data":18000042,"cnt":25},{"data":18000043,"cnt":1},{"data":18000044,"cnt":3},{"data":18000045,"cnt":2},{"data":18000076,"cnt":4},{"data":18000077,"cnt":4},{"data":18000078,"cnt":3}],"obstacles2":[{"data":8000041,"cnt":3},{"data":8000056,"cnt":1},{"data":8000057,"cnt":2},{"data":8000058,"cnt":7},{"data":8000059,"cnt":1},{"data":8000063,"cnt":21},{"data":8000064,"cnt":29},{"data":8000075,"cnt":2},{"data":8000091,"cnt":4},{"data":8000092,"cnt":2},{"data":8000097,"cnt":2},{"data":8000098,"cnt":2},{"data":8000099,"cnt":1},{"data":8000100,"cnt":4},{"data":8000101,"cnt":2}],"units2":[{"data":4000031,"lvl":20},{"data":4000032,"lvl":20},{"data":4000033,"lvl":20},{"data":4000034,"lvl":20},{"data":4000035,"lvl":20},{"data":4000036,"lvl":20},{"data":4000037,"lvl":20},{"data":4000038,"lvl":20},{"data":4000041,"lvl":20},{"data":4000042,"lvl":20},{"data":4000070,"lvl":20},{"data":4000106,"lvl":20}],"heroes2":[{"data":28000003,"lvl":35},{"data":28000005,"lvl":35}],"skins2":[52000153],"building_variants2":[],"sceneries2":[60000054,60000047],"emotes":[126000000,126000001,126000002,126000003,126000004],"boosts":{}};
 
-/* ================= SECOND ACCOUNT (#9ULLC0CYV) ================= */
-const BAKED_ALT = {"tag":"#9ULLC0CYV","timestamp":1795653852,"helpers":[{"data":93000000,"lvl":8,"helper_cooldown":50328},{"data":93000001,"lvl":12,"helper_cooldown":50328},{"data":93000002,"lvl":7,"helper_cooldown":50328},{"data":93000003,"lvl":1,"helper_cooldown":50328}],"guardians":[{"data":107000000,"lvl":5},{"data":107000001,"lvl":5},{"data":107000008,"lvl":5}],"buildings":[{"data":1000020,"lvl":9,"timer":602887},{"data":1000013,"lvl":18,"gear_up":1,"supercharge":2},{"data":1000084,"lvl":4,"timer":1000474},{"data":1000079,"lvl":3,"timer":966838},{"data":1000097,"types":[{"data":103000011,"modules":[{"data":102000033,"lvl":10},{"data":102000034,"lvl":10},{"data":102000035,"lvl":10}]},{"data":103000012,"modules":[{"data":102000036,"lvl":10},{"data":102000037,"lvl":10},{"data":102000038,"lvl":10}]},{"data":103000013,"modules":[{"data":102000039,"lvl":10},{"data":102000040,"lvl":10},{"data":102000041,"lvl":10}]}]},{"data":1000106,"lvl":2,"timer":183526,"extra":true},{"data":1000108,"lvl":1,"timer":1008694},{"data":1000108,"lvl":0,"timer":24528},{"data":1000107,"lvl":0,"timer":277104},{"data":1000000,"lvl":14,"cnt":4},{"data":1000001,"lvl":19,"cnt":1},{"data":1000002,"lvl":17,"cnt":7},{"data":1000003,"lvl":19,"cnt":4},{"data":1000004,"lvl":17,"cnt":7},{"data":1000005,"lvl":19,"cnt":4},{"data":1000006,"lvl":19,"cnt":1},{"data":1000007,"lvl":17,"cnt":1},{"data":1000010,"lvl":19,"cnt":325},{"data":1000010,"lvl":20,"cnt":25},{"data":1000011,"lvl":17,"cnt":2},{"data":1000012,"lvl":6,"cnt":1},{"data":1000012,"lvl":16,"cnt":4},{"data":1000013,"lvl":18,"cnt":3,"supercharge":2},{"data":1000014,"lvl":15,"cnt":1},{"data":1000015,"lvl":8,"cnt":5},{"data":1000019,"lvl":17,"cnt":5},{"data":1000021,"lvl":13,"cnt":4},{"data":1000023,"lvl":11,"cnt":3},{"data":1000024,"lvl":13,"cnt":1},{"data":1000026,"lvl":13,"cnt":1},{"data":1000027,"lvl":12,"cnt":3,"supercharge":2},{"data":1000028,"lvl":7,"cnt":2},{"data":1000029,"lvl":8,"cnt":1},{"data":1000032,"lvl":13,"cnt":2,"supercharge":2},{"data":1000059,"lvl":9,"cnt":1},{"data":1000064,"lvl":1,"cnt":1},{"data":1000068,"lvl":12,"cnt":1},{"data":1000070,"lvl":10,"cnt":1},{"data":1000071,"lvl":13,"cnt":1},{"data":1000072,"lvl":4,"cnt":2},{"data":1000077,"lvl":5,"cnt":1,"supercharge":2},{"data":1000084,"lvl":4,"cnt":2},{"data":1000085,"lvl":4,"cnt":3},{"data":1000086,"lvl":2,"cnt":1,"supercharge":2},{"data":1000089,"lvl":3,"cnt":2,"supercharge":2},{"data":1000093,"lvl":1,"cnt":1},{"data":1000102,"lvl":2,"cnt":2,"supercharge":2},{"data":1000105,"lvl":1,"cnt":1},{"data":1000107,"lvl":1,"cnt":1}],"traps":[{"data":12000000,"lvl":14,"cnt":8},{"data":12000001,"lvl":5,"cnt":1},{"data":12000001,"lvl":13,"cnt":9},{"data":12000002,"lvl":12,"cnt":8},{"data":12000005,"lvl":13,"cnt":8},{"data":12000006,"lvl":8,"cnt":9},{"data":12000008,"lvl":5,"cnt":4},{"data":12000016,"lvl":3,"cnt":1},{"data":12000020,"lvl":4,"cnt":1}],"decos":[{"data":18000000,"cnt":1},{"data":18000001,"cnt":4},{"data":18000003,"cnt":1},{"data":18000005,"cnt":4},{"data":18000006,"cnt":4},{"data":18000007,"cnt":1},{"data":18000008,"cnt":1},{"data":18000009,"cnt":1},{"data":18000010,"cnt":1},{"data":18000033,"cnt":1},{"data":18000037,"cnt":1},{"data":18000048,"cnt":1},{"data":18000050,"cnt":1},{"data":18000051,"cnt":1},{"data":18000059,"cnt":1},{"data":18000060,"cnt":1},{"data":18000063,"cnt":1},{"data":18000064,"cnt":1},{"data":18000065,"cnt":1},{"data":18000067,"cnt":2},{"data":18000068,"cnt":1},{"data":18000069,"cnt":1},{"data":18000070,"cnt":1},{"data":18000071,"cnt":1},{"data":18000072,"cnt":1},{"data":18000074,"cnt":1},{"data":18000079,"cnt":1},{"data":18000090,"cnt":1},{"data":18000100,"cnt":1},{"data":18000101,"cnt":1},{"data":18000103,"cnt":1},{"data":18000109,"cnt":2},{"data":18000114,"cnt":1},{"data":18000115,"cnt":1},{"data":18000121,"cnt":1},{"data":18000122,"cnt":1},{"data":18000123,"cnt":1},{"data":18000126,"cnt":1},{"data":18000129,"cnt":1},{"data":18000130,"cnt":1},{"data":18000132,"cnt":1},{"data":18000133,"cnt":1},{"data":18000134,"cnt":1},{"data":18000135,"cnt":1},{"data":18000136,"cnt":1},{"data":18000138,"cnt":2},{"data":18000140,"cnt":1},{"data":18000141,"cnt":1},{"data":18000143,"cnt":1},{"data":18000148,"cnt":1},{"data":18000155,"cnt":1},{"data":18000157,"cnt":1},{"data":18000162,"cnt":1},{"data":18000165,"cnt":1},{"data":18000166,"cnt":1},{"data":18000171,"cnt":1},{"data":18000172,"cnt":3},{"data":18000173,"cnt":1},{"data":18000178,"cnt":1},{"data":18000180,"cnt":1},{"data":18000184,"cnt":1},{"data":18000185,"cnt":1},{"data":18000186,"cnt":1},{"data":18000187,"cnt":1},{"data":18000188,"cnt":1},{"data":18000190,"cnt":1},{"data":18000191,"cnt":1},{"data":18000192,"cnt":1},{"data":18000193,"cnt":1},{"data":18000196,"cnt":1},{"data":18000199,"cnt":1},{"data":18000200,"cnt":1},{"data":18000204,"cnt":1},{"data":18000207,"cnt":1},{"data":18000208,"cnt":1},{"data":18000210,"cnt":1},{"data":18000211,"cnt":1},{"data":18000215,"cnt":1},{"data":18000216,"cnt":1},{"data":18000220,"cnt":1},{"data":18000226,"cnt":1},{"data":18000228,"cnt":1},{"data":18000230,"cnt":1},{"data":18000231,"cnt":1},{"data":18000233,"cnt":1},{"data":18000234,"cnt":1},{"data":18000235,"cnt":1},{"data":18000236,"cnt":1},{"data":18000237,"cnt":1},{"data":18000244,"cnt":1},{"data":18000245,"cnt":1},{"data":18000248,"cnt":1}],"obstacles":[{"data":8000006,"cnt":1},{"data":8000040,"cnt":1},{"data":8000072,"cnt":1},{"data":8000082,"cnt":1},{"data":8000083,"cnt":1},{"data":8000084,"cnt":1},{"data":8000085,"cnt":1},{"data":8000086,"cnt":1},{"data":8000087,"cnt":1},{"data":8000088,"cnt":1},{"data":8000089,"cnt":1},{"data":8000108,"cnt":1},{"data":8000110,"cnt":1},{"data":8000111,"cnt":1},{"data":8000113,"cnt":1},{"data":8000115,"cnt":1},{"data":8000116,"cnt":1},{"data":8000117,"cnt":1},{"data":8000127,"cnt":1},{"data":8000129,"cnt":1},{"data":8000131,"cnt":1},{"data":8000135,"cnt":1},{"data":8000136,"cnt":1},{"data":8000137,"cnt":1},{"data":8000138,"cnt":1},{"data":8000139,"cnt":1}],"units":[{"data":4000000,"lvl":13},{"data":4000001,"lvl":14},{"data":4000002,"lvl":10},{"data":4000003,"lvl":14},{"data":4000004,"lvl":14},{"data":4000005,"lvl":13},{"data":4000006,"lvl":14},{"data":4000007,"lvl":11},{"data":4000008,"lvl":14},{"data":4000009,"lvl":13},{"data":4000010,"lvl":14},{"data":4000011,"lvl":15},{"data":4000012,"lvl":12},{"data":4000013,"lvl":15},{"data":4000015,"lvl":8},{"data":4000017,"lvl":8},{"data":4000022,"lvl":10},{"data":4000023,"lvl":12},{"data":4000024,"lvl":12},{"data":4000053,"lvl":8},{"data":4000058,"lvl":9},{"data":4000059,"lvl":9},{"data":4000065,"lvl":7},{"data":4000082,"lvl":4},{"data":4000095,"lvl":5},{"data":4000097,"lvl":4},{"data":4000109,"lvl":4},{"data":4000110,"lvl":4},{"data":4000123,"lvl":6},{"data":4000132,"lvl":4,"timer":171491,"helper_recurrent":true},{"data":4000150,"lvl":4},{"data":4000177,"lvl":3},{"data":4000195,"lvl":1},{"data":4000196,"lvl":1}],"siege_machines":[{"data":4000051,"lvl":6},{"data":4000052,"lvl":6},{"data":4000062,"lvl":6},{"data":4000075,"lvl":6},{"data":4000087,"lvl":6},{"data":4000091,"lvl":5},{"data":4000092,"lvl":6},{"data":4000135,"lvl":4},{"data":4000188,"lvl":4}],"heroes":[{"data":28000000,"lvl":110},{"data":28000001,"lvl":110},{"data":28000002,"lvl":85},{"data":28000004,"lvl":55},{"data":28000006,"lvl":95},{"data":28000007,"lvl":28}],"spells":[{"data":26000000,"lvl":13},{"data":26000001,"lvl":12},{"data":26000002,"lvl":7},{"data":26000003,"lvl":5},{"data":26000005,"lvl":8},{"data":26000009,"lvl":12},{"data":26000010,"lvl":8},{"data":26000011,"lvl":7},{"data":26000016,"lvl":9},{"data":26000017,"lvl":8},{"data":26000028,"lvl":8},{"data":26000035,"lvl":4},{"data":26000053,"lvl":7},{"data":26000070,"lvl":5},{"data":26000098,"lvl":5},{"data":26000109,"lvl":6},{"data":26000120,"lvl":5},{"data":26000123,"lvl":4}],"pets":[{"data":73000000,"lvl":15},{"data":73000001,"lvl":15},{"data":73000002,"lvl":15},{"data":73000003,"lvl":15},{"data":73000004,"lvl":10},{"data":73000007,"lvl":15},{"data":73000008,"lvl":15},{"data":73000009,"lvl":15},{"data":73000010,"lvl":10},{"data":73000011,"lvl":11,"timer":237941},{"data":73000016,"lvl":10},{"data":73000017,"lvl":10}],"equipment":[{"data":90000000,"lvl":18},{"data":90000001,"lvl":18},{"data":90000002,"lvl":18},{"data":90000003,"lvl":18},{"data":90000004,"lvl":18},{"data":90000005,"lvl":18},{"data":90000006,"lvl":18},{"data":90000007,"lvl":18},{"data":90000008,"lvl":18},{"data":90000009,"lvl":18},{"data":90000010,"lvl":27},{"data":90000011,"lvl":18},{"data":90000012,"lvl":18},{"data":90000013,"lvl":27},{"data":90000014,"lvl":27},{"data":90000015,"lvl":27},{"data":90000016,"lvl":27},{"data":90000017,"lvl":18},{"data":90000019,"lvl":27},{"data":90000020,"lvl":18},{"data":90000022,"lvl":27},{"data":90000024,"lvl":18},{"data":90000032,"lvl":27},{"data":90000034,"lvl":18},{"data":90000035,"lvl":27},{"data":90000039,"lvl":27},{"data":90000040,"lvl":27},{"data":90000041,"lvl":27},{"data":90000042,"lvl":18},{"data":90000043,"lvl":18},{"data":90000044,"lvl":18},{"data":90000047,"lvl":18},{"data":90000048,"lvl":27},{"data":90000049,"lvl":27},{"data":90000050,"lvl":27},{"data":90000051,"lvl":27},{"data":90000052,"lvl":18},{"data":90000053,"lvl":27},{"data":90000056,"lvl":18},{"data":90000057,"lvl":18},{"data":90000059,"lvl":18},{"data":90000060,"lvl":27},{"data":90000061,"lvl":26},{"data":90000062,"lvl":1},{"data":90000063,"lvl":1}],"house_parts":[82000000,82000001,82000002,82000003,82000004,82000005,82000006,82000008,82000009,82000010,82000011,82000013,82000014,82000015,82000016,82000017,82000020,82000021,82000023,82000024,82000027,82000029,82000030,82000031,82000032,82000034,82000042,82000046,82000048,82000049,82000052,82000053,82000055,82000058,82000059,82000060,82000061,82000062,82000063,82000064,82000065,82000066,82000067,82000068,82000078,82000079,82000080,82000081,82000082,82000084,82000144,82000145,82000146,82000147,82000158,82000159,82000160,82000161],"skins":[52000015,52000004,52000020,52000055,52000032,52000101,52000143,52000126,52000120,52000136,52000128,52000024,52000194,52000210,52000253,52000106,52000075,52000133,52000116,52000060,52000095,52000215,52000005,52000180,52000181,52000238,52000256,52000202,52000183,52000090,52000258,52000175,52000131,52000220,52000259,52000241,52000091,52000185,52000205,52000206,52000176,52000243,52000222,52000261,52000207,52000208,52000306,52000053,52000296,52000343,52000264,52000027,52000345,52000248,52000289,52000299,52000266,52000346,52000292,52000320,52000270,52000331,52000304,52000293,52000291,52000348,52000070,52000319,52000330,52000269,52000303,52000349,52000379,52000294,52000322,52000350,52000301,52000353,52000122,52000268,52000334,52000355,52000337],"building_variants":[119000002],"sceneries":[60000013,60000052,60000007,60000020,60000069,60000063,60000078,60000079,60000023,60000081,60000082,60000085,60000087,60000088,60000092,60000093],"buildings2":[{"data":1000033,"lvl":10,"cnt":180},{"data":1000034,"lvl":10,"cnt":1},{"data":1000035,"lvl":10,"cnt":3},{"data":1000036,"lvl":10,"cnt":2},{"data":1000037,"lvl":10,"cnt":3},{"data":1000038,"lvl":10,"cnt":2},{"data":1000039,"lvl":10,"cnt":1},{"data":1000040,"lvl":12,"cnt":1},{"data":1000041,"lvl":10,"cnt":3},{"data":1000042,"lvl":1,"cnt":6},{"data":1000043,"lvl":10,"cnt":3},{"data":1000044,"lvl":10,"cnt":3},{"data":1000045,"lvl":10,"cnt":1},{"data":1000046,"lvl":10,"cnt":1},{"data":1000047,"lvl":1,"cnt":1},{"data":1000048,"lvl":10,"cnt":3},{"data":1000049,"lvl":1,"cnt":2},{"data":1000050,"lvl":10,"cnt":5},{"data":1000051,"lvl":10,"cnt":1},{"data":1000052,"lvl":10,"cnt":1},{"data":1000053,"lvl":1,"cnt":1},{"data":1000054,"lvl":10,"cnt":1},{"data":1000055,"lvl":10,"cnt":2},{"data":1000056,"lvl":10,"cnt":1},{"data":1000057,"lvl":10,"cnt":1},{"data":1000058,"lvl":10,"cnt":1},{"data":1000063,"lvl":10,"cnt":1},{"data":1000065,"lvl":5,"cnt":1},{"data":1000078,"lvl":10,"cnt":1},{"data":1000080,"lvl":1,"cnt":1},{"data":1000081,"lvl":5,"cnt":1},{"data":1000082,"lvl":6,"cnt":1}],"traps2":[{"data":12000010,"lvl":5,"cnt":6},{"data":12000011,"lvl":10,"cnt":5},{"data":12000013,"lvl":10,"cnt":6},{"data":12000014,"lvl":10,"cnt":4}],"decos2":[{"data":18000038,"cnt":4},{"data":18000039,"cnt":4},{"data":18000040,"cnt":4},{"data":18000041,"cnt":1},{"data":18000042,"cnt":25},{"data":18000043,"cnt":1},{"data":18000044,"cnt":3},{"data":18000045,"cnt":2},{"data":18000076,"cnt":4},{"data":18000077,"cnt":4},{"data":18000078,"cnt":3}],"obstacles2":[{"data":8000041,"cnt":3},{"data":8000049,"cnt":1},{"data":8000056,"cnt":1},{"data":8000057,"cnt":1},{"data":8000058,"cnt":3},{"data":8000063,"cnt":21},{"data":8000064,"cnt":29},{"data":8000075,"cnt":2},{"data":8000091,"cnt":1},{"data":8000097,"cnt":2},{"data":8000098,"cnt":1}],"units2":[{"data":4000031,"lvl":20},{"data":4000032,"lvl":20},{"data":4000033,"lvl":20},{"data":4000034,"lvl":20},{"data":4000035,"lvl":20},{"data":4000036,"lvl":20},{"data":4000037,"lvl":20},{"data":4000038,"lvl":20},{"data":4000041,"lvl":20},{"data":4000042,"lvl":20},{"data":4000070,"lvl":20},{"data":4000106,"lvl":20}],"heroes2":[{"data":28000003,"lvl":35},{"data":28000005,"lvl":35}],"skins2":[52000153],"building_variants2":[],"sceneries2":[60000054,60000047],"emotes":[126000000,126000001,126000002,126000003,126000004],"boosts":{"lab_boost":4602}};
-const LANES_ALT=[
-  {id:'b1',name:'Builder 1',kind:'b',q:[
-    ['Spell Factory 10',10.5,'e',18.5e6,1000020,10],
-    ['Smasher 6',11,'g',22e6,107000001,6],
-    ['Smasher 7',12,'g',24e6,107000001,7]]},
-  {id:'b2',name:'Builder 2 · hero',kind:'b',q:[
-    ['Firecracker Tower #2',14.5,'g',31e6,1000108,1],
-    ['Royal Champion 56',8,'d',440e3,28000004,56],
-    ['Royal Champion 57',8,'d',450e3,28000004,57],
-    ['Royal Champion 58',8,'d',460e3,28000004,58],
-    ['Royal Champion 59',8,'d',470e3,28000004,59],
-    ['Royal Champion 60',8,'d',480e3,28000004,60],
-    ['Archer Queen 111',8,'d',460e3,28000001,111],
-    ['Archer Queen 112',8,'d',470e3,28000001,112],
-    ['Archer Queen 113',8,'d',480e3,28000001,113],
-    ['Archer Queen 114',8,'d',490e3,28000001,114],
-    ['Archer Queen 115',8,'d',500e3,28000001,115]]},
-  {id:'b3',name:'Builder 3 · hero',kind:'b',q:[
-    ['Spiky Tower #2',15,'d',500e3,1000107,1],
-    ['Minion Prince 96',8,'d',410e3,28000006,96],
-    ['Minion Prince 97',8,'d',420e3,28000006,97],
-    ['Minion Prince 98',8,'d',430e3,28000006,98],
-    ['Minion Prince 99',8,'d',440e3,28000006,99],
-    ['Minion Prince 100',8,'d',450e3,28000006,100],
-    ['Barbarian King 111',8,'d',460e3,28000000,111],
-    ['Barbarian King 112',8,'d',470e3,28000000,112],
-    ['Barbarian King 113',8,'d',480e3,28000000,113],
-    ['Barbarian King 114',8,'d',490e3,28000000,114],
-    ['Barbarian King 115',8,'d',500e3,28000000,115]]},
-  {id:'b4',name:'Builder 4',kind:'b',q:[
-    ['Multi-Gear Tower 4',14.5,'g',30e6,1000079,4],
-    ['X-Bow 14 #1',14,'g',28e6,1000021,14],
-    ['X-Bow 14 #2',14,'g',28e6,1000021,14]]},
-  {id:'b5',name:'Builder 5',kind:'b',q:[
-    ['Firecracker Tower #1 level 2',15,'g',32e6,1000108,2],
-    ['Firecracker Tower #2 level 2',15,'g',32e6,1000108,2],
-    ['Hidden Tesla 18 #1',14,'g',27.5e6,1000019,18]]},
-  {id:'b6',name:'Builder 6',kind:'b',q:[
-    ['Multi-Archer Tower 5 #1',14.5,'g',29e6,1000084,5],
-    ['Spiky Tower #1 level 2',15.5,'d',510e3,1000107,2],
-    ['Spiky Tower #2 level 2',15.5,'d',510e3,1000107,2],
-    ['Air Defense 17 #1',14,'g',28.5e6,1000012,17]]},
-  {id:'lab',name:'Laboratory',kind:'lab',q:[
-    ['Thrower 5',16,'e',31.5e6,4000132,5],
-    ['Electro Dragon 10',15.5,'e',31e6,4000059,10],
-    ['Heroic Spell 2',13,'e',21e6,null,null],
-    ['Heroic Spell 3',14,'e',25.5e6,null,null],
-    ['Heroic Spell 4',15.5,'e',32e6,null,null],
-    ['Balloon 14',14.5,'e',28e6,4000005,14],
-    ['Baby Dragon 13',14.5,'e',28e6,4000023,13],
-    ['Sky Wagon 5',15.5,'e',30e6,4000188,5],
-    ['Dragon Squad 2',14,'e',29.5e6,null,null],
-    ['Baby Dragon Squad 2',13,'e',27.5e6,null,null]]},
-  {id:'pet',name:'Pet House',kind:'pet',q:[
-    ['Angry Jelly 12',8,'d',310e3,73000011,12,1],
-    ['Angry Jelly 13',8,'d',320e3,73000011,13,1],
-    ['Angry Jelly 14',8,'d',330e3,73000011,14,1],
-    ['Angry Jelly 15',8,'d',340e3,73000011,15,1]]},
-];
-const GATES_ALT=[
-  {need:[1000020,10],label:'Spell Factory 10',test:(L,s)=>/^Heroic Spell/.test(s[0])},
-];
-const BACKLOG_B_ALT=[
-  ['Grand Warden 86 to 90',40,'e',151e6,'Third hero, after RC and Minion Prince'],
-  ['Air Defense 17 (x3 more)',42,'g',85.5e6,'14d each'],
-  ['Hidden Tesla 18 (x4 more)',56,'g',110e6,'14d each'],
-  ['X-Bow 14 (#3 and #4)',28,'g',56e6,'14d each'],
-  ['Air Defense #5 to 17',60,'g',null,'Level 6 now. Estimate'],
-  ['Multi-Archer Tower 5 (x2 more)',29,'g',58e6,'14d 12h each'],
-  ['Ricochet Cannon 5 (x3)',42,'g',84e6,'14d each'],
-  ["Builder's Hut 9 (x5)",70,'g',130e6,'14d each'],
-  ['Smasher 8 to 10',42,'g',84e6,'Right after a war'],
-  ['Squad Barracks 4 to 12',88.5,'e',145e6,'Level 3 is on the Goblin Builder'],
-  ['Gold Storage 20 (x4)',44,'e',72e6,'Only if a cost won\'t fit'],
-  ['Elixir Storage 20 (x4)',44,'g',72e6,'Only if a cost won\'t fit'],
-  ['Dark Elixir Storage 14',13,'e',24e6,''],
-  ['Gold Mines 18 (x7)',21,'e',59.5e6,''],
-  ['Elixir Collectors 18 (x7)',21,'g',59.5e6,''],
-  ['Dark Elixir Drills 12 (x3)',19.5,'e',37.5e6,''],
-  ['Spring Traps 14 (x9)',72,'g',153e6,'The 10th is level 5, not costed'],
-  ['Air Bombs 14 (x8)',68,'g',140e6,''],
-  ['Skeleton Traps 6 (x4)',36,'g',72e6,''],
-  ['Bombs 15 (x8)',64,'g',128e6,''],
-  ['Giant Bombs 13 (x8)',84,'g',148e6,''],
-  ['Seeking Air Mines 9 (x9)',94.5,'g',166.5e6,''],
-  ['Giga Bomb 5',11,'g',19e6,''],
-  ['Dragon Duke 29 to 30',16,'d',970e3,''],
-  ['Walls to 20 (325 left)',0,'g',3250e6,'Instant, 10M each'],
-];
-const BACKLOG_L_ALT=[
-  ['Lightning 14, Healing 13',28.5,'e',55e6,''],
-  ['Poison 13, Haste 8, Bat 9',44,'d',1.325e6,''],
-  ['Flame Flinger 6',15,'e',29e6,''],
-  ['Hog 16, Golem 16, Minion 15, Valkyrie 13, Lava Hound 9',74.5,'d',2.25e6,''],
-  ['Witch 9, Bowler 11, Headhunter 5, Druid 7, Ruin Witch 5',78.5,'d',2.415e6,''],
-  ['Barbarian 14, Archer 15, Giant 15, Goblin 11, Wall Breaker 15, Wizard 15',80,'e',150.5e6,'Archer or Wizard 15 unlocks those Town Hall modes'],
-  ['Healer 12, P.E.K.K.A 14, Miner 13, Yeti 9, Electro Titan 6, Root Rider 5, Meteor Golem 4',108,'e',212e6,''],
-  ['Other squads to level 3',294.5,'e',469.5e6,'Plus 2.65M DE',true],
-];
-const ITEMS_ALT=['Book of Fighting','Book of Spells','Book of Heroes','Book of Building','Hammer of Fighting','Research Potion','Builder Potion','Hero Potion','Power Potion','Training Potion','Resource Potion','Pet Potion','Rune of Gold','Rune of Elixir','Wall Ring','Shovel of Obstacles'].map(n=>[n,0,'']);
+/* ================= TH19 MAX TABLE =================
+   def(id, name, category, max level, {level:[base days, g/e/d, base cost]})
+   Costs and times are base game values from the TH18/TH19 compendium. Levels not listed are estimated. */
+const T={};
+function def(id,name,cat,max,lv){ T[id]={id,name,cat,max,lv:lv||{}}; }
+function seq(a,b,c0,st,days,cur){ const o={}; for(let l=a,i=0;l<=b;l++,i++) o[l]=[days,cur,c0+st*i]; return o; }
+const two=(l,a,b)=>({[l-1]:a,[l]:b});
+
+/* Defenses (guardians and huts count here) */
+def(1000012,'Air Defense','def',17,two(17,[11.5,'g',22.5e6],[14,'g',28.5e6]));
+def(1000027,'Inferno Tower','def',13,two(13,[12.5,'g',24.5e6],[15,'g',29.5e6]));
+def(1000077,'Monolith','def',6,two(6,[13.5,'d',450e3],[16,'d',510e3]));
+def(1000102,'Super Wizard Tower','def',3,two(3,[13,'g',27.5e6],[15.5,'g',31e6]));
+def(1000089,'Firespitter','def',4,two(4,[13,'g',26.5e6],[15.5,'g',31e6]));
+def(1000086,'Revenge Tower','def',3,two(3,[13,'d',430e3],[15.5,'d',490e3]));
+def(1000084,'Multi-Archer Tower','def',5,two(5,[12.5,'g',24.5e6],[14.5,'g',29e6]));
+def(1000085,'Ricochet Cannon','def',5,two(5,[12.5,'g',24e6],[14,'g',28e6]));
+def(1000013,'Mortar','def',19,two(19,[11,'g',21e6],[14,'g',27e6]));
+def(1000019,'Hidden Tesla','def',18,two(18,[11,'g',21.5e6],[14,'g',27.5e6]));
+def(1000032,'Bomb Tower','def',14,two(14,[11.5,'g',22e6],[14.5,'g',27.5e6]));
+def(1000107,'Spiky Tower','def',2,two(2,[15,'d',500e3],[15.5,'d',510e3]));
+def(1000108,'Firecracker Tower','def',2,two(2,[14.5,'g',31e6],[15,'g',32e6]));
+def(1000021,'X-Bow','def',14,two(14,[12,'g',23.5e6],[14,'g',28e6]));
+def(1000079,'Multi-Gear Tower','def',4,two(4,[12.5,'g',25e6],[14.5,'g',30e6]));
+def(1000011,'Wizard Tower','def',17);
+def(1000028,'Air Sweeper','def',7);
+def(1000072,'Spell Tower','def',4);
+def(107000001,'Smasher','def',10,{2:[6,'g',14e6],3:[7,'g',16e6],4:[8,'g',18e6],5:[9,'g',20e6],6:[11,'g',22e6],7:[12,'g',24e6],8:[13,'g',26e6],9:[14,'g',28e6],10:[15,'g',30e6]});
+def(107000008,'Logger','def',5,{2:[6,'g',14e6],3:[7,'g',16e6],4:[8,'g',18e6],5:[9,'g',20e6]});
+def(107000000,'Longshot','def',5,{2:[6,'g',14e6],3:[7,'g',16e6],4:[8,'g',18e6],5:[9,'g',20e6]});
+def(1000015,"Builder's Hut",'def',9,two(9,[11.5,'g',21e6],[14,'g',26e6]));
+
+/* Traps */
+def(12000020,'Giga Bomb','trap',5,two(5,[9,'g',15e6],[11,'g',19e6]));
+def(12000002,'Giant Bomb','trap',13,two(13,[8.5,'g',14e6],[10.5,'g',18.5e6]));
+def(12000006,'Seeking Air Mine','trap',9,two(9,[8.5,'g',14e6],[10.5,'g',18.5e6]));
+def(12000005,'Air Bomb','trap',14,two(14,[7.5,'g',13.5e6],[8.5,'g',17.5e6]));
+def(12000001,'Spring Trap','trap',14,two(14,[6,'g',12.5e6],[8,'g',17e6]));
+def(12000008,'Skeleton Trap','trap',6,two(6,[7,'g',13e6],[9,'g',18e6]));
+def(12000000,'Bomb','trap',15,two(15,[6.5,'g',12e6],[8,'g',16e6]));
+def(12000016,'Tornado Trap','trap',3);
+
+/* Heroes */
+def(28000004,'Royal Champion','hero',60,Object.assign(seq(51,55,390e3,10e3,7.5,'d'),seq(56,60,440e3,10e3,8,'d')));
+def(28000006,'Minion Prince','hero',100,Object.assign(seq(91,95,360e3,10e3,7.5,'d'),seq(96,100,410e3,10e3,8,'d')));
+def(28000001,'Archer Queen','hero',115,Object.assign(seq(106,110,410e3,10e3,7.5,'d'),seq(111,115,460e3,10e3,8,'d')));
+def(28000000,'Barbarian King','hero',115,Object.assign(seq(106,110,410e3,10e3,7.5,'d'),seq(111,115,460e3,10e3,8,'d')));
+def(28000002,'Grand Warden','hero',90,Object.assign(seq(76,85,24e6,.5e6,7.5,'e'),{86:[8,'e',29e6],87:[8,'e',29.5e6],88:[8,'e',30e6],89:[8,'e',31e6],90:[8,'e',31.5e6]}));
+def(28000007,'Dragon Duke','hero',30,Object.assign(seq(21,25,400e3,10e3,7.5,'d'),seq(26,30,450e3,10e3,8,'d')));
+
+/* Other buildings */
+def(1000106,'Squad Barracks','other',12,{1:[2,'e',1.7e6],2:[3,'e',3e6],3:[5,'e',3.8e6],4:[6,'e',6e6],5:[7,'e',7.5e6],6:[7.5,'e',10e6],7:[8,'e',12.5e6],8:[9.5,'e',15e6],9:[10,'e',16e6],10:[11,'e',20e6],11:[13.5,'e',26e6],12:[16,'e',32e6]});
+def(1000000,'Army Camp','other',15,two(15,[11,'e',23e6],[14.5,'e',29e6]));
+def(1000026,'Dark Barracks','other',14,two(14,[12,'e',23e6],[15,'e',29e6]));
+def(1000070,'Blacksmith','other',11,{10:[11,'e',21e6],11:[15,'e',30e6,1]});
+def(1000024,'Dark Elixir Storage','other',14,two(14,[11.5,'e',19.5e6],[13,'e',24e6]));
+def(1000005,'Gold Storage','other',20,two(20,[10,'e',14.5e6],[11,'e',18e6]));
+def(1000003,'Elixir Storage','other',20,two(20,[10,'g',14.5e6],[11,'g',18e6]));
+def(1000004,'Gold Mine','other',18,two(18,[2.5,'e',6.5e6],[3,'e',8.5e6]));
+def(1000002,'Elixir Collector','other',18,two(18,[2.5,'g',6.5e6],[3,'g',8.5e6]));
+def(1000023,'Dark Elixir Drill','other',12,two(12,[5,'e',10e6],[6.5,'e',12.5e6]));
+[[1000001,'Town Hall',19],[1000007,'Laboratory',17],[1000071,'Hero Hall',13],[1000014,'Clan Castle',15],[1000006,'Barracks',19],
+ [1000020,'Spell Factory',10],[1000029,'Dark Spell Factory',8],[1000059,'Workshop',9],[1000068,'Pet House',12],[1000105,'Guardian Shrine',1]]
+ .forEach(([i,n,m])=>def(i,n,'other',m));
+
+/* Lab: troops */
+def(4000000,'Barbarian','lab',15,two(15,[10,'e',18e6],[13,'e',24e6]));
+def(4000001,'Archer','lab',15,two(15,[10,'e',18e6],[13,'e',24e6]));
+def(4000003,'Giant','lab',15,two(15,[10.5,'e',19.5e6],[13.5,'e',25.5e6]));
+def(4000002,'Goblin','lab',12,two(12,[10,'e',18.5e6],[13,'e',24.5e6]));
+def(4000004,'Wall Breaker','lab',15,two(15,[10.5,'e',19.5e6],[13.5,'e',25.5e6]));
+def(4000005,'Balloon','lab',14,two(14,[11.5,'e',21.5e6],[14.5,'e',28e6]));
+def(4000006,'Wizard','lab',15,two(15,[11,'e',20.5e6],[14,'e',27e6]));
+def(4000007,'Healer','lab',12,two(12,[12,'e',22.5e6],[15,'e',29e6]));
+def(4000008,'Dragon','lab',14,two(14,[12.5,'e',23.5e6],[15.5,'e',30e6]));
+def(4000009,'P.E.K.K.A','lab',14,two(14,[12.5,'e',23.5e6],[15.5,'e',30e6]));
+def(4000023,'Baby Dragon','lab',13,two(13,[11.5,'e',21.5e6],[14.5,'e',28e6]));
+def(4000024,'Miner','lab',13,two(13,[11.5,'e',21.5e6],[14.5,'e',28e6]));
+def(4000059,'Electro Dragon','lab',10,two(10,[13,'e',25e6],[15.5,'e',31e6]));
+def(4000053,'Yeti','lab',9,two(9,[13,'e',24.5e6],[15.5,'e',30.5e6]));
+def(4000065,'Dragon Rider','lab',7,two(7,[13,'e',24.5e6],[15.5,'e',30.5e6]));
+def(4000095,'Electro Titan','lab',7,two(7,[13,'e',25e6],[15.5,'e',31e6]));
+def(4000110,'Root Rider','lab',6,two(6,[13.5,'e',26e6],[16,'e',31.5e6]));
+def(4000132,'Thrower','lab',5,two(5,[13.5,'e',26e6],[16,'e',31.5e6]));
+def(4000177,'Meteor Golem','lab',4,two(4,[13.5,'e',26.5e6],[16,'e',32e6]));
+def(4000010,'Minion','lab',15,two(15,[11.5,'d',330e3],[14.5,'d',430e3]));
+def(4000011,'Hog Rider','lab',16,two(16,[11.5,'d',340e3],[14.5,'d',440e3]));
+def(4000012,'Valkyrie','lab',14,two(14,[12,'d',350e3],[15,'d',450e3]));
+def(4000013,'Golem','lab',16,two(16,[12,'d',360e3],[15,'d',460e3]));
+def(4000015,'Witch','lab',10,two(10,[12.5,'d',370e3],[15.5,'d',470e3]));
+def(4000017,'Lava Hound','lab',9,two(9,[12.5,'d',370e3],[15.5,'d',470e3]));
+def(4000022,'Bowler','lab',11,two(11,[12.5,'d',370e3],[15.5,'d',470e3]));
+def(4000058,'Ice Golem','lab',10,{10:[12.5,'d',360e3]});
+def(4000082,'Headhunter','lab',6,two(6,[13,'d',380e3],[15.5,'d',480e3]));
+def(4000097,'Apprentice Warden','lab',4);
+def(4000123,'Druid','lab',6,two(6,[13.5,'d',395e3],[16,'d',495e3]));
+def(4000109,'Ruin Witch','lab',5,two(5,[13.5,'d',400e3],[16,'d',500e3]));
+/* Lab: spells */
+def(26000153,'Heroic Spell','lab',4,{2:[13,'e',21e6],3:[14,'e',25.5e6],4:[15.5,'e',32e6]});
+def(26000000,'Lightning Spell','lab',14,two(14,[11,'e',20e6],[14,'e',27e6]));
+def(26000001,'Healing Spell','lab',13,two(13,[11.5,'e',21e6],[14.5,'e',28e6]));
+def(26000005,'Freeze Spell','lab',9,two(9,[12,'e',22e6],[14.5,'e',28.5e6]));
+def(26000016,'Clone Spell','lab',10,two(10,[12,'e',22e6],[15,'e',29e6]));
+def(26000098,'Revive Spell','lab',6,two(6,[12.5,'e',23.5e6],[15,'e',30.5e6]));
+def(26000035,'Invisibility Spell','lab',5,two(5,[11.5,'e',21.5e6],[14.5,'e',28.5e6]));
+def(26000010,'Earthquake Spell','lab',9,{9:[14.5,'d',440e3]});
+def(26000011,'Haste Spell','lab',8,{8:[14.5,'d',460e3]});
+def(26000017,'Skeleton Spell','lab',10,two(10,[12,'d',350e3],[15,'d',450e3]));
+def(26000028,'Bat Spell','lab',9,two(9,[12,'d',350e3],[15,'d',450e3]));
+def(26000070,'Overgrowth Spell','lab',6,{6:[15.5,'d',470e3]});
+def(26000123,'Angry Spell','lab',5,{5:[15.5,'d',480e3]});
+def(26000109,'Ice Block Spell','lab',7,{7:[15.5,'d',490e3]});
+[[26000002,'Rage Spell',7],[26000003,'Jump Spell',5],[26000053,'Recall Spell',7],[26000120,'Totem Spell',5],[26000009,'Poison Spell',13]].forEach(([i,n,m])=>def(i,n,'lab',m));
+/* Lab: siege machines */
+def(4000087,'Log Launcher','lab',7,two(7,[12,'e',22e6],[15,'e',29e6]));
+def(4000091,'Flame Flinger','lab',7,two(7,[12,'e',22e6],[15,'e',29e6]));
+def(4000075,'Siege Barracks','lab',7,two(7,[12,'e',22e6],[15,'e',29e6]));
+def(4000092,'Battle Drill','lab',7,two(7,[12,'e',22e6],[15,'e',29e6]));
+def(4000052,'Battle Blimp','lab',7,two(7,[11.5,'e',21e6],[14.5,'e',28e6]));
+def(4000062,'Stone Slammer','lab',7,two(7,[11.5,'e',21e6],[14.5,'e',28e6]));
+def(4000188,'Sky Wagon','lab',5,two(5,[13,'e',23e6],[15.5,'e',30e6]));
+def(4000051,'Wall Wrecker','lab',6); def(4000135,'Troop Launcher','lab',4);
+/* Lab: squads, in Squad Barracks unlock order */
+[['Barch Squad',[11,'e',23.5e6],[15.5,'e',32.5e6]],['Giant Wizard Squad',[12,'e',25e6],[16,'e',32.5e6]],['Wall Breaker Squad',[10.5,'e',23e6],[14,'e',30.5e6]],
+ ['Minion Squad',[11.5,'d',370e3],[14,'d',465e3]],['Balloon Squad',[13.5,'e',28.5e6],[15.5,'e',32e6]],['Golem Witch Squad',[11,'d',420e3],[14,'d',500e3]],
+ ['Hog Rider Squad',[12.5,'d',415e3],[15,'d',480e3]],['Miner Squad',[10,'e',21e6],[13.5,'e',30.5e6]],['Healer Squad',[13.75,'e',29e6],[15.75,'e',32e6]],
+ ['P.E.K.K.A Titan Squad',[13.25,'e',28e6],[15.25,'e',32e6]],['Dragon Squad',[14,'e',29.5e6],[16,'e',32e6]],['Baby Dragon Squad',[13,'e',27.5e6],[15,'e',32e6]]]
+ .forEach(([n,a,b],i)=>{ def(4000195+i,n,'squad',3,{2:a,3:b}); T[4000195+i].sb=i+1; });
+
+/* Builder order: defenses first, then heroes (1 or 2 at a time), then traps and the rest */
+const BPRIO=[1000012,1000027,1000077,1000102,1000089,1000086,1000084,1000085,1000013,1000019,1000032,1000107,1000108,1000021,1000079,107000001,107000008,107000000,1000015,
+  28000004,28000006,28000001,28000000,28000002,28000007,
+  12000020,12000002,12000006,12000005,12000001,12000008,12000000,
+  1000106,1000000,1000026,1000070,1000024,1000005,1000003,1000023,1000004,1000002];
+/* Lab order: what you attack with, Wizard and Archer 15 (they unlock defense modes), then the rest */
+const LPRIO=[26000153,4000059,4000006,4000001,26000035,26000005,4000023,26000000,26000001,4000188,4000091,4000205,4000206,
+  4000082,4000015,4000011,4000013,4000010,4000012,4000017,4000058,26000010,26000011,26000017,26000028,26000070,26000123,26000109,26000016,26000098,
+  4000009,4000024,4000095,4000110,4000177,4000003,4000004,4000000,4000002,4000052,4000062,4000075,4000087,4000092,
+  4000195,4000196,4000197,4000198,4000199,4000200,4000201,4000202,4000203,4000204];
+
+const ITEM_NAMES=['Book of Fighting','Book of Spells','Book of Heroes','Book of Building','Hammer of Fighting','Hammer of Building','Research Potion','Builder Potion','Hero Potion','Power Potion','Training Potion','Resource Potion','Rune of Gold','Rune of Elixir','Rune of Dark Elixir','Wall Ring','Shovel of Obstacles'];
+const ITEM_NOTE={'Book of Fighting':'Longest lab job','Book of Spells':'Heroic Spell 4','Book of Heroes':'Save for heroes','Book of Building':'A 15 day defense','Hammer of Fighting':'Long lab job','Hammer of Building':'A long defense','Research Potion':'3 free a week','Builder Potion':'Stack on long starts','Wall Ring':'Level 20 walls','Rune of Gold':'Defense costs'};
 
 /* ================= ACCOUNTS ================= */
 const ACCTS=[
-  {key:'main',label:'Main',tag:'#88RJQPR0P',baked:BAKED_MAIN,lanes:LANES_MAIN,gates:GATES_MAIN,bkB:BACKLOG_B_MAIN,bkL:BACKLOG_L_MAIN,items:ITEMS_MAIN,loot:'/data/loot.json',
-   intro:"My main attack is a Royal Champion walk plus dragons. I only keep 1 or 2 heroes upgrading at once so I can still farm: Royal Champion and Minion Prince first. Dark Elixir is easy for me to farm."},
-  {key:'9ULLC0CYV',label:'Alt',tag:'#9ULLC0CYV',baked:BAKED_ALT,lanes:LANES_ALT,gates:GATES_ALT,bkB:BACKLOG_B_ALT,bkL:BACKLOG_L_ALT,items:ITEMS_ALT,loot:'/data/loot-9ULLC0CYV.json',
-   intro:"This is my second TH19 account (not my main). I only keep 1 or 2 heroes upgrading at once: Royal Champion and Minion Prince first. Dark Elixir is easy for me to farm."},
+  {key:'main',label:'Main',tag:'#88RJQPR0P',baked:BAKED_MAIN,loot:'/data/loot.json',
+   intro:"My main attack is a Royal Champion walk plus dragons, and a Thrower army with Healers and Ruin Witches. I want to max defenses first, then heroes. I only keep 1 or 2 heroes upgrading at once. Pets are maxed. Dark Elixir is easy for me to farm."},
+  {key:'9ULLC0CYV',label:'Alt',tag:'#9ULLC0CYV',baked:BAKED_ALT,loot:'/data/loot-9ULLC0CYV.json',
+   intro:"This is my second TH19 account. I want to max defenses first, then heroes. I only keep 1 or 2 heroes upgrading at once. Pets are maxed."},
 ];
 const A=(()=>{ let k=new URLSearchParams(location.search).get('a'); try{ if(k) localStorage.setItem('coc-acct',k); else k=localStorage.getItem('coc-acct'); }catch(e){} return ACCTS.find(x=>x.key===k)||ACCTS[0]; })();
-/* main keeps its old storage keys; other accounts get their own */
-const K=n=>A.key==='main'?'coc-v2-'+n:'coc-v2-'+A.key+'-'+n;
-const BAKED=A.baked, LANES=A.lanes, GATES=A.gates, BACKLOG_B=A.bkB, BACKLOG_L=A.bkL, ITEMS=A.items;
-
-const POTION_RUNS=[];   /* {x, from, to, lanes} added when a potion is used */
-const RES_PER_WEEK=3, POTION_GAIN_H=23;   /* free Research Potions a week, extra lab hours each */
+const K=n=>A.key==='main'?'coc-v2-'+n:'coc-v2-'+A.key+'-'+n;   /* same keys as before, so sync keeps working */
 
 /* ================= HELPERS ================= */
 const $=id=>document.getElementById(id);
@@ -533,187 +434,202 @@ const dur=ms=>{ ms=Math.max(0,ms); const d=Math.floor(ms/D),h=Math.floor(ms%D/H)
 const when=t=>{ const d=new Date(t), now=new Date(), day=Math.round((new Date(d.toDateString())-new Date(now.toDateString()))/D);
   const tm=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   return day===0?'today '+tm:day===1?'tomorrow '+tm:day>1&&day<7?d.toLocaleDateString('en-US',{weekday:'short'})+' '+tm:d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+tm; };
+const dayTxt=t=>{ const d=new Date(t), now=new Date(), day=Math.round((new Date(d.toDateString())-new Date(now.toDateString()))/D);
+  return day===0?'Today':day===1?'Tmrw':d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); };
+const timeTxt=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 const dateOnly=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const M=d=>d>=60?(d/30.4).toFixed(1)+' mo':Math.round(d)+' d';
 const toast=t=>{ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1800); };
-const nameOf=id=>NAMES[id]||('#'+id);
+const short=it=>it.name.replace(' Spell','').replace(' Tower',' T.');
+
+/* cost of reaching level l */
+function step(it,l){
+  const k=it.lv[l]; if(k) return {days:k[0],cur:k[1],cost:k[2],est:!!k[3]};
+  const up=Object.keys(it.lv).map(Number).filter(x=>x>l).sort((a,b)=>a-b)[0];
+  if(up==null) return {days:14,cur:'g',cost:null,est:true};
+  const k2=it.lv[up], n=up-l;
+  return {days:Math.round(k2[0]*Math.pow(.9,n)*2)/2,cur:k2[1],cost:Math.round(k2[2]*Math.pow(.88,n)/1e5)*1e5,est:true};
+}
 
 /* ================= EXPORT ================= */
-let EXP=BAKED;
+let EXP=A.baked;
 const saved=store.get(K('exp'),null);
-if(saved&&saved.timestamp>BAKED.timestamp) EXP=saved;
+if(saved&&saved.timestamp>EXP.timestamp) EXP=saved;
 const EXPORT=EXP.timestamp*1000;
-function copies(id){ const out=[]; ['buildings','traps','heroes','guardians','units','spells','siege_machines','pets'].forEach(k=>(EXP[k]||[]).forEach(e=>{ if(e&&e.data===id) out.push(e); })); return out; }
-function lvlOf(id){ return Math.max(0,...copies(id).map(e=>e.lvl||0)); }
-function countAtLeast(id,to){ return copies(id).reduce((a,e)=>a+((e.lvl||0)>=to?(e.cnt||1):0),0); }
-const KIND={buildings:'b',traps:'b',heroes:'b',guardians:'b',units:'lab',spells:'lab',siege_machines:'lab',pets:'pet'};
-const JOBS=[];
-Object.entries(KIND).forEach(([k,kind])=>(EXP[k]||[]).forEach(e=>{ if(e&&e.timer) JOBS.push({id:e.data,to:(e.lvl||0)+1,left:e.timer*1000,kind,gob:!!e.extra}); }));
-/* potions: export boost plus ones tapped since */
-const runs=POTION_RUNS.slice();
+
+/* potions: from the export plus ones tapped since */
+const runs=[];
 if(EXP.boosts&&EXP.boosts.builder_boost) runs.push({x:10,from:EXPORT,to:EXPORT+EXP.boosts.builder_boost*1000,kinds:['b']});
 if(EXP.boosts&&EXP.boosts.lab_boost) runs.push({x:24,from:EXPORT,to:EXPORT+EXP.boosts.lab_boost*1000,kinds:['lab']});
 store.get(K('pots'),[]).filter(p=>p.from>EXPORT-H).forEach(p=>runs.push(p));
 function rate(kind,t){ let x=1; runs.forEach(r=>{ if(r.kinds.includes(kind)&&t>=r.from&&t<r.to) x=Math.max(x,r.x); }); return x; }
-/* real end time when `work` ms of work starts at t0, with boosts */
-function runFrom(kind,t0,work){
-  let t=t0, w=work;
+function runFrom(kind,t0,work){ let t=t0,w=work;
   const edges=runs.filter(r=>r.kinds.includes(kind)).flatMap(r=>[r.from,r.to]).filter(x=>x>t0).sort((a,b)=>a-b);
-  for(const e of edges){ const x=rate(kind,t), can=(e-t)*x; if(can>=w) return t+w/x; w-=can; t=e; }
-  return t+w/rate(kind,t);
-}
+  for(const e of edges){ const x=rate(kind,t),can=(e-t)*x; if(can>=w) return t+w/x; w-=can; t=e; }
+  return t+w/rate(kind,t); }
 const boosted=(kind,a,b)=>runs.some(r=>r.kinds.includes(kind)&&r.from<b&&r.to>a);
-function wake(t){ const d=new Date(t), h=d.getHours(); if(h>=SLEEP[0]&&h<SLEEP[1]){ d.setHours(SLEEP[1],0,0,0); return d.getTime(); } return t; }
+function wake(t){ const d=new Date(t),h=d.getHours(); if(h>=SLEEP[0]&&h<SLEEP[1]){ d.setHours(SLEEP[1],0,0,0); return d.getTime(); } return t; }
 
-/* ================= SCHEDULE ================= */
-let PLAN=[];
-function build(gates){
-  JOBS.forEach(j=>j.claimed=!!j.gob);
-  const used={};   /* id|to -> copies already accounted */
-  const started=store.get(K('started'),{});
-  return LANES.map(L=>{
-    let cur=null, idx=0;
-    for(let i=0;i<L.q.length;i++){
-      const it=L.q[i], id=it[4], to=it[5];
-      if(!id){ break; }
-      const job=JOBS.find(j=>!j.claimed&&j.kind===L.kind&&j.id===id&&j.to===to);
-      if(job){ job.claimed=true; cur={it,left:job.left}; idx=i+1; break; }
-      const key=id+'|'+to; used[key]=(used[key]||0)+1;
-      if(countAtLeast(id,to)>=used[key]){ idx=i+1; continue; }   /* already done */
-      break;
-    }
-    const curEnd=cur?runFrom(L.kind,EXPORT,cur.left):EXPORT;
-    let t=Math.max(curEnd,EXPORT); const steps=[];
-    L.q.slice(idx).forEach(s=>{
-      const G=GATES.find(g=>g.test(L,s)&&gates[g.label]); const gt=G?gates[G.label]:0;
-      const mark=started[L.id+'|'+s[0]];
-      const ready=Math.max(t,gt), start=mark&&mark>EXPORT?mark:wake(ready), end=runFrom(L.kind,start,s[1]*GP*D);
-      steps.push({L,name:s[0],days:s[1],cur:s[2],cost:s[3],id:s[4],to:s[5],est:!!s[6],ready,start,end,waits:gt>t?G.label:'',marked:!!(mark&&mark>EXPORT),boost:boosted(L.kind,start,end)});
-      t=end;
+/* ================= STATE: one unit per building copy ================= */
+const SRC={buildings:'b',traps:'b',heroes:'b',guardians:'b',units:'lab',spells:'lab',siege_machines:'lab'};
+let U=[], NOW=0;
+function buildState(){
+  NOW=Date.now(); U=[];
+  Object.entries(SRC).forEach(([k,kind])=>(EXP[k]||[]).forEach(e=>{
+    if(!e||!T[e.data]) return; const it=T[e.data], n=e.timer?1:(e.cnt||1);
+    for(let i=0;i<n;i++) U.push({it,kind,lvl:e.lvl||0,busy:e.timer?{to:(e.lvl||0)+1,end:runFrom(kind,EXPORT,e.timer*1000),total:step(it,(e.lvl||0)+1).days*GP*D,src:'exp'}:null});
+  }));
+  /* squads you have not unlocked yet still count toward max */
+  const sb=Math.max(0,...U.filter(u=>u.it.id===1000106).map(u=>u.lvl));
+  Object.values(T).filter(it=>it.cat==='squad'&&!U.some(u=>u.it===it)).forEach(it=>U.push({it,kind:'lab',lvl:1,busy:null,locked:true}));
+  /* starts tapped since the export */
+  ['bstart','lstart'].forEach(key=>store.get(K(key),[]).filter(m=>m.t>EXPORT).sort((a,b)=>a.t-b.t).forEach(m=>{
+    U.forEach(u=>advance(u,m.t));
+    const u=U.find(u=>u.it.id===m.id&&u.lvl===m.from&&!u.busy); if(!u) return;
+    const s=step(u.it,m.from+1); u.busy={to:m.from+1,end:runFrom(u.kind,m.t,s.days*GP*D),total:s.days*GP*D,src:'mark'};
+  }));
+  U.forEach(u=>{ u.done=u.busy&&u.busy.end<=NOW?u.busy:null; advance(u,NOW); });
+}
+function advance(u,t){ if(u.busy&&u.busy.end<=t){ u.lvl=u.busy.to; u.busy=null; } }
+
+/* everything left for one unit, in builder or lab days (Gold Pass applied) */
+function leftOf(u){
+  const out={days:0,g:0,e:0,d:0,n:0,est:false};
+  if(u.busy){ out.days+=Math.max(0,u.busy.end-NOW)/D; }
+  for(let l=(u.busy?u.busy.to:u.lvl)+1;l<=u.it.max;l++){ const s=step(u.it,l); out.days+=s.days*GP; out[s.cur]+=(s.cost||0)*GP; out.n++; if(s.est) out.est=true; }
+  return out;
+}
+
+/* ================= BUILDERS ================= */
+function upNext(){
+  const heroBusy=U.filter(u=>u.it.cat==='hero'&&u.busy).length;
+  const rows=[];
+  [...BPRIO,...Object.keys(T).map(Number).filter(i=>!BPRIO.includes(i))].forEach(id=>{
+    const it=T[id]; if(!it||it.cat==='lab'||it.cat==='squad') return;
+    const free=U.filter(u=>u.it===it&&!u.busy&&u.lvl<it.max);
+    const by={}; free.forEach(u=>{ (by[u.lvl]=by[u.lvl]||[]).push(u); });
+    Object.keys(by).map(Number).sort((a,b)=>a-b).forEach(l=>{
+      const s=step(it,l+1); rows.push({it,from:l,to:l+1,n:by[l].length,total:U.filter(u=>u.it===it).length,s,wait:it.cat==='hero'&&heroBusy>=HEROES_AT_ONCE});
     });
-    return {L,cur,curEnd,curBoost:cur&&boosted(L.kind,EXPORT,curEnd),steps,idle:t};
   });
+  return {rows,heroBusy};
 }
-function gateEnds(pl){ const g={}; GATES.forEach(G=>{ const [id,to]=G.need; if(lvlOf(id)>=to) return;
-  for(const p of pl){ if(p.cur&&p.cur.it[4]===id&&p.cur.it[5]===to){ g[G.label]=p.curEnd; return; } const s=p.steps.find(x=>x.id===id&&x.to===to); if(s){ g[G.label]=s.end; return; } } }); return g; }
-function schedule(){ PLAN=build({}); for(let i=0;i<3;i++) PLAN=build(gateEnds(PLAN));
-  /* running jobs no lane expected: show them where a lane is free */
-  JOBS.filter(j=>j.gob).forEach(j=>{ const end=runFrom(j.kind,EXPORT,j.left); PLAN.push({L:{id:'gob',name:'Goblin Builder',kind:'b',gob:true,q:[]},cur:{it:[nameOf(j.id)+' '+j.to,0,'g',0,j.id,j.to],left:j.left,extra:true},curEnd:end,steps:[],idle:end}); });
-  JOBS.filter(j=>!j.claimed).forEach(j=>{ const p=PLAN.find(p=>p.L.kind===j.kind&&!p.cur); if(p){ p.cur={it:[nameOf(j.id)+' '+j.to,0,'g',0,j.id,j.to],left:j.left,extra:true}; p.curEnd=runFrom(j.kind,EXPORT,j.left); } });
-}
-
-/* ================= RENDER: NOW ================= */
-function laneRow(p,now,i){
-  const L=p.L, nx=p.steps.find(s=>s.end>now&&!(s.start<=now&&s.marked===false&&false));
-  let running=null, left=0, total=1;
-  if(p.cur&&p.curEnd>now){ running=p.cur.it; left=p.curEnd-now; total=Math.max(left,(p.cur.it[1]||0)*GP*D||left); }
-  else { const s=p.steps.find(s=>s.marked&&s.end>now); if(s){ running=[s.name,s.days,s.cur]; left=s.end-now; total=s.days*GP*D; } }
-  const queued=p.steps.filter(s=>!(s.marked&&s.start<=now)&&s.end>now&&!(running&&s.name===running[0]));
-  const first=queued[0];
-  const free=!running&&first&&first.start<=now;
-  const tag=L.gob?'G':L.kind==='b'?(i+1):L.kind==='lab'?'L':'P';
-  let h=`<div class="lane${free?' free':''}"><div class="n">${tag}</div>`;
-  if(running){
-    h+=`<div><div class="job">${esc(running[0])}${(p.curBoost&&p.curEnd>now)?'<span class="boost">BOOST</span>':''}</div><div class="meta">done <b>${when(now+left)}</b></div></div><div class="t">${dur(left)}<small>left</small></div>`;
-    h+=`<div class="bar"><i style="width:${Math.min(100,Math.max(2,(1-left/total)*100)).toFixed(1)}%"></i></div>`;
-  } else if(free){
-    h+=`<div><div class="job">Start ${esc(first.name)}</div><div class="meta"><span class="dot ${first.cur}"></span>${money(first.cost*GP)} · ${dur(first.days*GP*D)}${first.est?'<span class="est">EST</span>':''}</div></div><div class="t"><button class="btn solid" data-start="${L.id}|${esc(first.name)}">Started</button></div>`;
-  } else if(first){
-    h+=`<div><div class="job" style="color:var(--mute)">Idle until ${esc(first.waits||'free')}</div><div class="meta">${esc(first.name)} at <b>${when(first.start)}</b></div></div><div class="t">${dur(first.start-now)}<small>wait</small></div>`;
-  } else {
-    h+=`<div><div class="job" style="color:var(--warn)">Nothing queued</div><div class="meta">Add from the Max tab backlog</div></div><div class="t"></div>`;
-  }
-  const after=free?queued[1]:first;
-  if(after&&(running||free)) h+=`<div class="next">then <b>${esc(after.name)}</b> · ${when(after.start)}${after.waits?' · waits for '+esc(after.waits):''}</div>`;
-  return h+'</div>';
-}
-function renderNow(){
-  const now=Date.now();
-  const B=PLAN.filter(p=>p.L.kind==='b'&&!p.L.gob), G=PLAN.filter(p=>p.L.gob&&p.curEnd>now), O=PLAN.filter(p=>p.L.kind!=='b');
-  $('builders').innerHTML=B.map((p,i)=>laneRow(p,now,i)).join('')+G.map((p,i)=>laneRow(p,now,i)).join('');
-  $('labpet').innerHTML=O.map((p,i)=>laneRow(p,now,i)).join('');
-  const busy=B.filter(p=>(p.cur&&p.curEnd>now)||p.steps.some(s=>s.marked&&s.end>now)).length;
-  $('busyTxt').textContent=`${busy} of ${B.length} busy`;
-  /* hero: what to do next */
-  const all=PLAN.flatMap(p=>p.steps.filter(s=>!s.marked||s.start>now));
-  const ready=all.filter(s=>s.start<=now&&!s.marked).sort((a,b)=>a.start-b.start);
-  const nx=all.filter(s=>s.start>now).sort((a,b)=>a.start-b.start)[0];
-  const hero=$('hero');
-  if(ready.length){
-    const s=ready[0];
-    hero.className='card hero ready';
-    hero.innerHTML=`<div class="k">Ready now · ${esc(s.L.name)}</div><div class="big">Go</div><div class="what">Start ${esc(s.name)}</div><div class="sub"><span class="dot ${s.cur}"></span>${money(s.cost*GP)} ${CUR[s.cur]} · ${dur(s.days*GP*D)}${ready.length>1?` · ${ready.length-1} more ready`:''}</div>
-      <div class="acts"><button class="btn" data-start="${s.L.id}|${esc(s.name)}">I started it</button></div>`;
-  } else if(nx){
-    const l=nx.start-now, d=Math.floor(l/D), h=Math.floor(l%D/H), m=Math.floor(l%H/6e4);
-    hero.className='card hero';
-    hero.innerHTML=`<div class="k">Next start · ${esc(nx.L.name)}</div><div class="big">${d?d+'<i>d</i>':''}${h}<i>h</i>${String(m).padStart(2,'0')}<i>m</i></div><div class="what">${esc(nx.name)}</div><div class="sub">${when(nx.start)} · <span class="dot ${nx.cur}"></span>${money(nx.cost*GP)} ${CUR[nx.cur]}${nx.waits?' · after '+esc(nx.waits):''}</div>`;
-  } else { hero.className='card hero'; hero.innerHTML='<div class="k">Next start</div><div class="big">—</div><div class="what">Nothing queued</div>'; }
-  /* loot for starts in the next 7 days */
-  const sum={g:0,e:0,d:0}, cnt={g:0,e:0,d:0};
-  all.filter(s=>s.start<now+7*D).forEach(s=>{ sum[s.cur]+=s.cost*GP; cnt[s.cur]++; });
-  $('need').innerHTML=['g','e','d'].map(c=>`<div><div class="k"><span class="dot ${c}"></span>${CUR[c]}</div><div class="v">${money(sum[c])}</div><div class="s">${cnt[c]} start${cnt[c]===1?'':'s'}</div></div>`).join('');
-  $('needNote').textContent='Walls not included. Costs have the 17% Gold Pass taken off.';
-  /* export age */
-  const age=now-EXPORT, chip=$('expChip'); chip.textContent='export '+(age<H?Math.round(age/6e4)+'m':age<D?Math.round(age/H)+'h':Math.round(age/D)+'d')+' old'; chip.classList.toggle('old',age>2*D);
+function renderBuilders(){
+  const run=U.filter(u=>u.kind==='b'&&u.busy).sort((a,b)=>a.busy.end-b.busy.end);
+  const fin=U.filter(u=>u.kind==='b'&&u.done);
+  const free=Math.max(0,BUILDERS-run.length);
+  $('busyTxt').textContent=`${run.length} of ${BUILDERS} busy`;
+  let h=run.map(u=>{ const left=u.busy.end-NOW, pct=Math.min(100,Math.max(3,(1-left/u.busy.total)*100));
+    return `<div class="row"><div class="ic ${step(u.it,u.busy.to).cur}">${u.busy.to}</div><div><div class="nm">${esc(u.it.name)}${boosted('b',NOW,u.busy.end)?'<span class="tag boost">BOOST</span>':''}</div><div class="mt">level ${u.busy.to} · done <b>${when(u.busy.end)}</b>${u.busy.src==='mark'?' · you started it':''}</div></div><div class="rt">${dur(left)}<small>left</small></div><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div></div>`; }).join('');
+  for(let i=0;i<free;i++) h+=`<div class="row free"><div class="ic">+</div><div><div class="nm">Free builder</div><div class="mt">Pick from Up next below</div></div><div class="rt"></div></div>`;
+  if(fin.length) h+=`<div class="note" style="padding-top:12px">Finished since the export: ${fin.map(u=>esc(u.it.name)+' '+u.done.to).join(', ')}.</div>`;
+  $('builders').innerHTML=h||'<div class="note" style="padding-top:14px">Nothing running.</div>';
+  const {rows,heroBusy}=upNext();
+  const show=[], seen=new Set();
+  for(const r of rows){ if(show.length>=7) break; if(r.wait&&seen.has('hero')) continue; if(r.wait) seen.add('hero'); show.push(r); }
+  $('upnext').innerHTML=show.map(r=>`<div class="row${r.wait?' wait':''}"><div class="ic ${r.s.cur}">${r.to}</div><div><div class="nm">${esc(r.it.name)}</div><div class="mt"><span class="dot ${r.s.cur}"></span>${money(r.s.cost==null?null:r.s.cost*GP)} · ${dur(r.s.days*GP*D)}${r.s.est?'<span class="tag est">EST</span>':''} · ${r.n} of ${r.total} at ${r.from}${r.wait?' · after a hero is back':''}</div></div><div class="rt">${r.wait?'':`<button class="btn sm solid" data-bstart="${r.it.id}|${r.from}">Started</button>`}</div></div>`).join('')
+    ||'<div class="note" style="padding-top:14px">Every builder upgrade is maxed.</div>';
+  $('heroNote').textContent=`${heroBusy} hero${heroBusy===1?'':'es'} upgrading. You keep ${HEROES_AT_ONCE} at most so farming stays easy. Full list is on the Max tab.`;
+  return {free,run,rows:show};
 }
 
-/* ================= RENDER: PLAN ================= */
-function renderPlan(){
-  const now=Date.now(), t0=now-6*H, t1=t0+21*D, W=1100, x=t=>((Math.min(Math.max(t,t0),t1)-t0)/(t1-t0)*W);
+/* ================= LAB ================= */
+function labOrder(){ const o=store.get(K('lorder'),[]); const all=[...o,...LPRIO,...Object.keys(T).map(Number)]; return [...new Set(all)].filter(i=>T[i]&&(T[i].cat==='lab'||T[i].cat==='squad')); }
+let LAB=null;
+function labPlan(){
+  const runU=U.filter(u=>u.kind==='lab'&&u.busy).sort((a,b)=>b.busy.end-a.busy.end)[0]||null;
+  let t=runU?runU.busy.end:NOW; const steps=[];
+  labOrder().forEach(id=>U.filter(u=>u.it.id===id&&!u.locked).forEach(u=>{
+    for(let l=(u.busy?u.busy.to:u.lvl)+1;l<=u.it.max;l++){
+      const s=step(u.it,l), start=wake(Math.max(t,NOW)), end=runFrom('lab',start,s.days*GP*D);
+      steps.push({u,it:u.it,from:l-1,to:l,s,start,end,boost:boosted('lab',start,end)}); t=end;
+    }
+  }));
+  const locked=U.filter(u=>u.locked);
+  LAB={runU,steps,locked,free:!runU};
+  return LAB;
+}
+function renderLab(){
+  const {runU,steps,locked}=labPlan();
   let h='';
-  for(let d=0;d<=21;d+=3){ const t=new Date(t0+d*D); t.setHours(0,0,0,0); if(t.getTime()<t0) t.setTime(t.getTime()+D); h+=`<div class="tl-ax" style="left:${82+x(t.getTime())}px"><em>${t.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</em></div>`; }
-  h+=`<div class="tl-now" style="left:${82+x(now)}px"></div>`;
-  PLAN.forEach(p=>{
-    let r=`<div class="tl-row"><div class="lb">${esc(p.L.name.replace('Builder ','B'))}</div>`;
-    if(p.cur&&p.curEnd>t0) r+=`<div class="tl-b run" style="left:0;width:${Math.max(4,x(p.curEnd))}px">${esc(p.cur.it[0])}</div>`;
-    p.steps.forEach(s=>{ if(s.end<t0||s.start>t1) return; const l=x(s.start), w=Math.max(4,x(s.end)-l); r+=`<div class="tl-b ${s.cur}" style="left:${l}px;width:${w}px" title="${esc(s.name)}">${esc(s.name)}</div>`; });
-    h+=r+'</div>';
-  });
-  $('tl').innerHTML=h; $('tl').style.width=(W+94)+'px';
-  $('queues').innerHTML=PLAN.map(p=>{
-    const rows=[];
-    if(p.cur) rows.push(`<li class="cur"><b>${esc(p.cur.it[0])}</b><span class="w">${when(p.curEnd)}</span><span class="c">running</span></li>`);
-    p.steps.forEach(s=>rows.push(`<li><b>${esc(s.name)}</b><span class="w">${when(s.start)}</span><span class="c"><span class="dot ${s.cur}"></span>${money(s.cost*GP)} · ${dur(s.days*GP*D)}${s.est?' · estimate':''}${s.waits?' · after '+esc(s.waits):''}</span></li>`));
-    return `<details class="q"><summary>${esc(p.L.name)}<span class="c">free ${when(p.idle)}</span></summary><ol class="steps">${rows.join('')}</ol></details>`;
-  }).join('');
+  if(runU){ const left=runU.busy.end-NOW;
+    h+=`<li class="run"><div class="when"><b>${dur(left)}</b>left</div><div><div class="nm">${esc(runU.it.name)} ${runU.busy.to}${boosted('lab',NOW,runU.busy.end)?'<span class="tag boost">BOOST</span>':''}</div><div class="mt">researching · done ${when(runU.busy.end)}</div></div><div></div></li>`; }
+  steps.forEach((s,i)=>{ const isNow=i===0&&!runU&&s.start<=NOW+6e4;
+    h+=`<li class="${isNow?'now':''}"><div class="when"><b>${isNow?'Now':dayTxt(s.start)}</b>${isNow?'lab is free':timeTxt(s.start)}</div><div><div class="nm">${esc(s.it.name)} ${s.to}${s.boost?'<span class="tag boost">BOOST</span>':''}</div><div class="mt"><span class="dot ${s.s.cur}"></span>${money(s.s.cost==null?null:s.s.cost*GP)} · ${dur(s.s.days*GP*D)}${s.s.est?'<span class="tag est">EST</span>':''}</div></div><div>${i===0?(runU?'':`<button class="btn sm solid" data-lstart="${s.it.id}|${s.from}">Started</button>`):(s.from===(s.u.busy?s.u.busy.to:s.u.lvl)?`<button class="btn sm" data-lnext="${s.it.id}">Do next</button>`:'')}</div></li>`; });
+  if(locked.length) h+=`<li><div class="when"><b>Later</b>locked</div><div><div class="nm">${locked.map(u=>esc(u.it.name)).join(', ')}</div><div class="mt">Unlock with Squad Barracks ${locked.map(u=>u.it.sb).join(', ')}, then 2 levels each</div></div><div></div></li>`;
+  $('labList').innerHTML=h;
+  const last=steps.length?steps[steps.length-1].end:(runU?runU.busy.end:NOW);
+  $('labSum').textContent=steps.length?`${steps.length} to go · free ${dateOnly(last)}`:'all done';
+  const sum={g:0,e:0,d:0},cnt={g:0,e:0,d:0};
+  steps.filter(s=>s.start<NOW+7*D).forEach(s=>{ sum[s.s.cur]+=(s.s.cost||0)*GP; cnt[s.s.cur]++; });
+  $('need').innerHTML=['e','d','g'].map(c=>`<div><div class="k"><span class="dot ${c}"></span>${CUR[c]}</div><div class="v">${money(sum[c])}</div><div class="s">${cnt[c]} start${cnt[c]===1?'':'s'}</div></div>`).join('');
+  /* lab card on Now */
+  const nx=steps[0];
+  let n='';
+  if(runU){ const left=runU.busy.end-NOW; n+=`<div class="row"><div class="ic ${step(runU.it,runU.busy.to).cur}">L</div><div><div class="nm">${esc(runU.it.name)} ${runU.busy.to}</div><div class="mt">done <b>${when(runU.busy.end)}</b></div></div><div class="rt">${dur(left)}<small>left</small></div><div class="bar"><i style="width:${Math.min(100,Math.max(3,(1-left/runU.busy.total)*100)).toFixed(1)}%"></i></div></div>`; }
+  if(nx) n+=`<div class="row${runU?'':' free'}"><div class="ic">${runU?'→':'+'}</div><div><div class="nm">${runU?'Then ':'Start '}${esc(nx.it.name)} ${nx.to}</div><div class="mt"><span class="dot ${nx.s.cur}"></span>${money((nx.s.cost||0)*GP)} · ${dur(nx.s.days*GP*D)}${runU?' · '+when(nx.start):''}</div></div><div class="rt">${runU?'':`<button class="btn sm solid" data-lstart="${nx.it.id}|${nx.from}">Started</button>`}</div></div>`;
+  $('labNow').innerHTML=n||'<div class="note" style="padding-top:14px">Lab is maxed.</div>';
 }
 
-/* ================= RENDER: MAX ================= */
+/* ================= NOW: headline ================= */
+function renderHero(b){
+  const hero=$('hero'), todo=[];
+  if(LAB.free&&LAB.steps[0]) todo.push(['LAB',LAB.steps[0].it.name+' '+LAB.steps[0].to]);
+  const pick=b.rows.filter(r=>!r.wait);
+  for(let i=0;i<Math.min(b.free,pick.length);i++) todo.push(['BUILD',pick[i].it.name+' '+pick[i].to]);
+  if(todo.length){
+    hero.className='card hero ready';
+    hero.innerHTML=`<div class="k">Ready now</div><div class="big">${todo.length}<i>to start</i></div><div class="todo">${todo.slice(0,4).map(([k,n])=>`<div><em>${k}</em>${esc(n)}</div>`).join('')}</div>${todo.length>4?`<div class="sub" style="margin-top:8px">and ${todo.length-4} more</div>`:''}`;
+    return;
+  }
+  const ends=[...b.run.map(u=>({t:u.busy.end,w:'Builder',n:u.it.name+' '+u.busy.to})),...(LAB.runU?[{t:LAB.runU.busy.end,w:'Lab',n:LAB.runU.it.name+' '+LAB.runU.busy.to}]:[])].sort((a,b)=>a.t-b.t);
+  const nx=ends[0];
+  if(!nx){ hero.className='card hero'; hero.innerHTML='<div class="k">All quiet</div><div class="big">Maxed</div>'; return; }
+  const l=nx.t-NOW, d=Math.floor(l/D), hh=Math.floor(l%D/H), m=Math.floor(l%H/6e4);
+  hero.className='card hero';
+  hero.innerHTML=`<div class="k">Next free · ${esc(nx.w)}</div><div class="big">${d?d+'<i>d</i>':''}${hh}<i>h</i>${String(m).padStart(2,'0')}<i>m</i></div><div class="what">${esc(nx.n)} finishes</div><div class="sub">${when(nx.t)}</div>`;
+}
+function renderTop(){
+  const age=NOW-EXPORT, a=age<H?Math.round(age/6e4)+' min':age<D?Math.round(age/H)+'h':Math.round(age/D)+' days';
+  $('sub').className=age>2*D?'old':''; $('sub').innerHTML=`${esc(A.tag)} · export <b>${a}</b> old`;
+}
+
+/* ================= MAX ================= */
+const CATS=[['def','Defenses'],['hero','Heroes'],['trap','Traps'],['other','Buildings'],['lab','Lab'],['squad','Squads']];
 function renderMax(){
-  const now=Date.now();
-  /* builders: work left in lanes + backlog, spread over 6 */
-  const B=PLAN.filter(p=>p.L.kind==='b'&&!p.L.gob);
-  const laneB=B.reduce((a,p)=>a+Math.max(0,p.curEnd-now)/D+p.steps.reduce((x,s)=>x+s.days*GP,0),0);
-  const bkB=BACKLOG_B.reduce((a,r)=>a+r[1]*GP,0), trapsB=BACKLOG_B.filter(r=>/Trap|Bomb/.test(r[0])).reduce((a,r)=>a+r[1]*GP,0);
-  const bDays=(laneB+bkB)/B.length, bNoTraps=(laneB+bkB-trapsB)/B.length;
-  /* lab: wait for Lab 17, then lane + backlog */
-  const lab=PLAN.find(p=>p.L.kind==='lab'), g=gateEnds(PLAN)['Lab 17']||now;
-  const labLane=lab.steps.reduce((a,s)=>a+s.days*GP,0);
-  const bkL=BACKLOG_L.filter(r=>!r[5]).reduce((a,r)=>a+r[1]*GP,0), sq=BACKLOG_L.filter(r=>r[5]).reduce((a,r)=>a+r[1]*GP,0);
+  const C={}; CATS.forEach(([k])=>C[k]={days:0,g:0,e:0,d:0,n:0,max:0,all:0,est:false,rows:{}});
+  U.forEach(u=>{ const c=C[u.it.cat]; if(!c) return; const L=leftOf(u); c.all++; if(!L.days&&!u.busy&&u.lvl>=u.it.max) c.max++;
+    c.days+=L.days; c.g+=L.g; c.e+=L.e; c.d+=L.d; c.n+=L.n+(u.busy?1:0); if(L.est) c.est=true;
+    if(L.days>0){ const r=c.rows[u.it.id]=c.rows[u.it.id]||{it:u.it,lo:99,cnt:0,L:{days:0,g:0,e:0,d:0},est:false}; r.cnt++; r.lo=Math.min(r.lo,u.lvl); r.L.days+=L.days; r.L.g+=L.g; r.L.e+=L.e; r.L.d+=L.d; if(L.est) r.est=true; } });
+  /* walls */
+  const walls=(EXP.buildings||[]).filter(e=>e.data===WALL), wTotal=walls.reduce((a,e)=>a+(e.cnt||1),0), wLeft=walls.filter(e=>e.lvl<WALL_MAX).reduce((a,e)=>a+(e.cnt||1)*(WALL_MAX-e.lvl),0);
+  /* builder phases: defenses with all builders, then heroes 2 at a time while the rest do traps and buildings */
+  const run=U.filter(u=>u.kind==='b'&&u.busy&&u.it.cat!=='def').reduce((a,u)=>a+(u.busy.end-NOW)/D,0);
+  const tDef=(C.def.days+run)/BUILDERS;
+  const tHero=tDef+C.hero.days/HEROES_AT_ONCE;
+  const tAllB=tDef+Math.max(C.hero.days/HEROES_AT_ONCE,(C.hero.days+C.trap.days+C.other.days-run)/BUILDERS);
   const potX=1+RES_PER_WEEK*POTION_GAIN_H/(7*24);
-  const wait=Math.max(0,g-now)/D;
-  const labPlain=wait+labLane+bkL, labPot=wait+(labLane+bkL)/potX, labSq=wait+(labLane+bkL+sq)/potX;
-  const pet=PLAN.find(p=>p.L.kind==='pet'), petDays=Math.max(0,pet.idle-now)/D;
-  const D2=d=>dateOnly(now+d*D), M=d=>d>=60?(d/30.4).toFixed(1)+' mo':Math.round(d)+' d';
-  const worst=Math.max(bDays,labPot);
-  $('maxAsOf').textContent='from today, 17% off';
-  $('maxCards').innerHTML=`
-    <div class="card mx wide hot"><div class="k">Fully maxed (no squads)</div><div class="v">${D2(worst)}</div><div class="s">${M(worst)} away. The lab is the long pole by ${M(labPot-bDays)}, so keep it busy every hour.</div>
-      <div class="meter"><i style="width:${bDays/labSq*100}%;background:var(--ink)"></i></div><div class="s" style="margin-top:6px">builders done ${D2(bDays)} · lab done ${D2(labPot)} · squads ${D2(labSq)}</div></div>
-    <div class="card mx"><div class="k">Builders</div><div class="v">${M(bDays)}</div><div class="s">${Math.round(laneB+bkB)} builder days on ${B.length} builders. ${D2(bDays)}. Skip the traps: ${M(bNoTraps)}.</div></div>
-    <div class="card mx"><div class="k">Lab</div><div class="v">${M(labPot)}</div><div class="s">With ${RES_PER_WEEK} free Research Potions a week. ${D2(labPot)}. No potions: ${M(labPlain)}.</div></div>
-    <div class="card mx"><div class="k">Squads to 3</div><div class="v">${M(labSq)}</div><div class="s">Adds ${Math.round(sq)} lab days on top of the troops. ${D2(labSq)}.</div></div>
-    <div class="card mx"><div class="k">Pets</div><div class="v">${M(petDays)}</div><div class="s">Angry Jelly to 15, times are estimates. ${D2(petDays)}.</div></div>`;
-  const row=r=>`<tr><td>${esc(r[0])}${r[4]?`<small>${esc(r[4])}</small>`:''}</td><td class="r">${r[1]?dur(r[1]*GP*D):'instant'}<br><span class="dot ${r[2]}"></span>${money(r[3]==null?null:r[3]*GP)}</td></tr>`;
-  $('bkB').innerHTML=BACKLOG_B.map(row).join(''); $('bkL').innerHTML=BACKLOG_L.map(row).join('');
-  $('bkBsum').textContent=Math.round(bkB)+' builder days'; $('bkLsum').textContent=Math.round(bkL+sq)+' lab days';
+  const tLab=C.lab.days/potX, tSq=(C.lab.days+C.squad.days)/potX;
+  const tAll=Math.max(tAllB,tSq);
+  const ms=[['a','Defenses maxed',tDef],['h','Heroes maxed',tHero],['a','Every builder upgrade',tAllB],['l','Lab troops, spells, sieges',tLab],['l','Squads to level 3',tSq]].sort((a,b)=>a[2]-b[2]);
+  $('miles').innerHTML=`<div class="k">Fully maxed TH19</div><div class="v">${dateOnly(NOW+tAll*D)}</div><div class="s">${M(tAll)} away at your pace, walls not counted.</div>
+    <ul class="ms">${ms.map(([c,n,d])=>`<li class="${c}"><i></i>${n}<span>${dateOnly(NOW+d*D)}<small>${M(d)}</small></span></li>`).join('')}</ul>`;
+  const cost=c=>['g','e','d'].filter(k=>c[k]>0).map(k=>`<span class="dot ${k}"></span>${money(c[k])}`).join(' ');
+  $('cats').innerHTML=CATS.map(([k,n])=>{ const c=C[k], pct=c.all?c.max/c.all*100:100, isLab=k==='lab'||k==='squad';
+    return `<div class="card cat${k==='def'?' first':''}"><div class="k">${n}</div><div class="v">${c.n?M(c.days/(isLab?potX:k==='hero'?HEROES_AT_ONCE:BUILDERS)):'Done'}</div><div class="s">${c.n} upgrade${c.n===1?'':'s'} left · ${isLab?'one lab, with potions':k==='hero'?HEROES_AT_ONCE+' at a time':'on '+BUILDERS+' builders'}</div><div class="meter"><i style="width:${pct.toFixed(1)}%"></i></div><div class="s">${c.max} of ${c.all} maxed${c.est?' · some EST':''}</div><div class="s" style="margin-top:6px">${cost(c)||'&nbsp;'}</div></div>`; }).join('')
+    +`<div class="card cat"><div class="k">Walls</div><div class="v">${wLeft?wLeft:'Done'}</div><div class="s">wall levels left</div><div class="meter"><i style="width:${(walls.filter(e=>e.lvl>=WALL_MAX).reduce((a,e)=>a+(e.cnt||1),0)/wTotal*100).toFixed(1)}%"></i></div><div class="s">${walls.filter(e=>e.lvl>=WALL_MAX).reduce((a,e)=>a+(e.cnt||1),0)} of ${wTotal} at ${WALL_MAX}</div><div class="s" style="margin-top:6px">${money(wLeft*WALL_COST*GP)} gold or elixir</div></div>`;
+  const order=k=>k==='def'?BPRIO:k==='lab'||k==='squad'?labOrder():BPRIO;
+  $('left').innerHTML=CATS.map(([k,n])=>{ const c=C[k], rows=Object.values(c.rows).sort((a,b)=>{ const o=order(k); return (o.indexOf(a.it.id)+1||999)-(o.indexOf(b.it.id)+1||999); });
+    if(!rows.length) return '';
+    return `<details class="grp"${k==='def'?' open':''}><summary>${n}<span>${M(c.days)} · ${c.n} left</span></summary><table class="bk">${rows.map(r=>`<tr><td>${esc(r.it.name)}${r.est?'<span class="tag est">EST</span>':''}<small>${r.cnt>1?r.cnt+' copies, lowest ':'level '}${r.lo} to ${r.it.max}</small></td><td class="r">${dur(r.L.days*D)}<br>${cost(r.L)}</td></tr>`).join('')}</table></details>`; }).join('');
+  return {C,tDef,tHero,tAllB,tLab,tSq,tAll,wLeft};
 }
 
-/* ================= RENDER: MORE ================= */
+/* ================= MORE ================= */
 function renderItems(){
   const own=store.get(K('items'),{});
-  $('items').innerHTML=ITEMS.map(([n,c,note])=>{ const q=own[n]!=null?own[n]:c;
-    return `<div class="it"><div class="q${q?'':' z'}">${q}</div><div><b>${esc(n)}</b><small>${esc(note)}</small></div><div class="st"><button data-item="${esc(n)}" data-d="1">+</button><button data-item="${esc(n)}" data-d="-1">−</button></div></div>`; }).join('');
+  $('items').innerHTML=ITEM_NAMES.map(n=>{ const q=own[n]||0;
+    return `<div class="it"><div class="q${q?'':' z'}">${q}</div><div><b>${esc(n)}</b><small>${esc(ITEM_NOTE[n]||'')}</small></div><div class="st"><button data-item="${esc(n)}" data-d="1">+</button><button data-item="${esc(n)}" data-d="-1">−</button></div></div>`; }).join('');
 }
 let LT=null;
 const ltDay=t=>new Date(t*1000).toLocaleDateString('en-CA');
@@ -729,13 +645,16 @@ function renderLoot(){
 async function loadLoot(){ try{ const r=await fetch(A.loot+'?'+Date.now(),{cache:'no-store'}); if(r.ok) LT=await r.json(); }catch(e){} renderLoot(); }
 
 /* ================= CLAUDE ================= */
+let LASTMAX=null, LASTB=null;
 function summary(){
-  const now=Date.now(), f=t=>new Date(t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-  let s=`Snapshot from my Clash of Clans TH19 planner (jordanioannoni.com/coc). Now: ${f(now)}. Export from ${f(EXPORT)}. Account ${A.tag}. I sleep 1 AM to 8 AM, no starts then. Gold Pass assumption: 17% off time and cost. ${A.intro}\n\nLANES:`;
-  PLAN.forEach(p=>{ s+=`\n${p.L.name}: ${p.cur?p.cur.it[0]+' done '+f(p.curEnd):'free'}`; p.steps.slice(0,4).forEach(x=>{ s+=`\n  then ${x.name} starts ${f(x.start)} (${money(x.cost*GP)} ${CUR[x.cur]})${x.waits?' after '+x.waits:''}`; }); });
-  const own=store.get(K('items'),{}); s+='\n\nMAGIC ITEMS: '+ITEMS.map(([n,c])=>`${n} ${own[n]!=null?own[n]:c}`).join(', ');
-  s+='\n\nBACKLOG (builders): '+BACKLOG_B.map(r=>r[0]).join('; ');
-  s+='\nBACKLOG (lab): '+BACKLOG_L.map(r=>r[0]).join('; ');
+  const f=t=>new Date(t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  let s=`Snapshot from my Clash of Clans TH19 planner (jordanioannoni.com/coc). Now: ${f(NOW)}. Export from ${f(EXPORT)}. Account ${A.tag}. I sleep 1 AM to 8 AM, no starts then. Gold Pass assumption: 17% off time and cost. ${A.intro}\n\nBUILDERS RUNNING:`;
+  U.filter(u=>u.kind==='b'&&u.busy).forEach(u=>{ s+=`\n  ${u.it.name} ${u.busy.to}, done ${f(u.busy.end)}`; });
+  s+='\nUP NEXT (my order): '+LASTB.rows.map(r=>`${r.it.name} ${r.to}${r.n>1?' x'+r.n:''}`).join('; ');
+  s+='\n\nLAB: '+(LAB.runU?`${LAB.runU.it.name} ${LAB.runU.busy.to} done ${f(LAB.runU.busy.end)}. `:'free. ')+'Then '+LAB.steps.slice(0,8).map(x=>`${x.it.name} ${x.to} (${f(x.start)})`).join('; ');
+  const C=LASTMAX.C; s+='\n\nLEFT TO MAX: '+CATS.map(([k,n])=>`${n} ${C[k].n} upgrades, ${Math.round(C[k].days)} days`).join('; ')+`; walls ${LASTMAX.wLeft} levels.`;
+  s+=`\nEstimated: defenses maxed ${dateOnly(NOW+LASTMAX.tDef*D)}, heroes ${dateOnly(NOW+LASTMAX.tHero*D)}, everything ${dateOnly(NOW+LASTMAX.tAll*D)}.`;
+  const own=store.get(K('items'),{}); s+='\n\nMAGIC ITEMS: '+ITEM_NAMES.map(n=>`${n} ${own[n]||0}`).join(', ');
   return s+'\n\nMY QUESTION: ';
 }
 
@@ -743,32 +662,34 @@ function summary(){
 document.addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');
   if(go){ document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b===go)); document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+go.dataset.go)); window.scrollTo(0,0); return; }
-  const st=e.target.closest('[data-start]');
-  if(st){ const m=store.get(K('started'),{}); m[st.dataset.start]=Date.now(); store.set(K('started'),m); toast('Marked as started'); renderAll(); return; }
+  const bs=e.target.closest('[data-bstart]'), ls=e.target.closest('[data-lstart]');
+  if(bs||ls){ const [id,from]=(bs||ls).dataset[bs?'bstart':'lstart'].split('|').map(Number), key=bs?'bstart':'lstart';
+    const m=store.get(K(key),[]); m.push({id,from,t:Date.now()}); store.set(K(key),m); toast('Marked as started'); renderAll(); return; }
+  const ln=e.target.closest('[data-lnext]');
+  if(ln){ const id=+ln.dataset.lnext, o=store.get(K('lorder'),[]).filter(x=>x!==id); o.unshift(id); store.set(K('lorder'),o); toast(T[id].name+' moved up'); renderAll(); return; }
   const it=e.target.closest('[data-item]');
-  if(it){ const own=store.get(K('items'),{}), n=it.dataset.item, base=(ITEMS.find(x=>x[0]===n)||[])[1]||0; own[n]=Math.max(0,(own[n]!=null?own[n]:base)+(+it.dataset.d)); store.set(K('items'),own); renderItems(); return; }
+  if(it){ const own=store.get(K('items'),{}), n=it.dataset.item; own[n]=Math.max(0,(own[n]||0)+(+it.dataset.d)); store.set(K('items'),own); renderItems(); return; }
   const pot=e.target.closest('[data-pot]');
-  if(pot){ let p=store.get(K('pots'),[]); const t=Date.now();
-    if(pot.dataset.pot==='clear'){ p=[]; $('potMsg').textContent='Cleared.'; }
-    else if(pot.dataset.pot==='b'){ const last=p.filter(x=>x.kinds[0]==='b').reduce((a,x)=>Math.max(a,x.to),t); p.push({x:10,from:last,to:last+H,kinds:['b']}); $('potMsg').textContent='Builder Potion running until '+when(last+H)+'.'; }
-    else { const last=p.filter(x=>x.kinds[0]==='lab').reduce((a,x)=>Math.max(a,x.to),t); p.push({x:24,from:last,to:last+H,kinds:['lab']}); $('potMsg').textContent='Research Potion running until '+when(last+H)+'.'; }
-    $('potMsg').className='msg ok'; store.set(K('pots'),p); reloadSoon(); }
+  if(pot){ let p=store.get(K('pots'),[]); const t=Date.now(), m=$('potMsg');
+    if(pot.dataset.pot==='clear'){ p=[]; m.textContent='Cleared.'; }
+    else { const kind=pot.dataset.pot==='b'?'b':'lab', x=kind==='b'?10:24, last=p.filter(q=>q.kinds[0]===kind).reduce((a,q)=>Math.max(a,q.to),t);
+      p.push({x,from:last,to:last+H,kinds:[kind]}); m.textContent=(kind==='b'?'Builder':'Research')+' Potion running until '+when(last+H)+'.'; }
+    m.className='msg ok'; store.set(K('pots'),p); reloadSoon(); }
 });
 $('expGo').addEventListener('click',()=>{
   const m=$('expMsg');
   try{ const j=JSON.parse($('expIn').value.trim()); if(!j.timestamp||!j.buildings) throw 0;
     if(j.tag&&j.tag!==A.tag){ m.className='msg bad'; m.textContent='That export is for '+j.tag+'. Switch accounts at the top first.'; return; }
     if(j.timestamp*1000<EXPORT){ m.className='msg bad'; m.textContent='That export is older than the one in use.'; return; }
-    store.set(K('exp'),j); store.set(K('started'),{}); store.set(K('pots'),[]); m.className='msg ok'; m.textContent='Loaded. Updating…'; reloadSoon();
+    store.set(K('exp'),j); store.set(K('bstart'),[]); store.set(K('lstart'),[]); store.set(K('pots'),[]); m.className='msg ok'; m.textContent='Loaded. Updating…'; reloadSoon();
   }catch(err){ m.className='msg bad'; m.textContent="That doesn't look like a Clash export."; }
 });
 $('expReset').addEventListener('click',()=>{ try{ localStorage.removeItem(K('exp')); }catch(e){} touch(); reloadSoon(); });
 function reloadSoon(){ const go=()=>location.reload(); if(syncCfg()) syncPush().catch(()=>{}).finally(go); else setTimeout(go,300); }
 $('askBtn').addEventListener('click',async()=>{
-  const t=summary(); try{ await navigator.clipboard.writeText(t); $('askMsg').className='msg ok'; $('askMsg').textContent='Copied. Paste it into Claude and add your question.'; }catch(e){ $('askMsg').className='msg bad'; $('askMsg').textContent='Copy failed. Long press to copy is not available here.'; }
+  const t=summary(); try{ await navigator.clipboard.writeText(t); $('askMsg').className='msg ok'; $('askMsg').textContent='Copied. Paste it into Claude and add your question.'; }catch(e){ $('askMsg').className='msg bad'; $('askMsg').textContent='Copy failed on this device.'; }
   window.open('https://claude.ai/new','_blank');
 });
-
 
 /* ================= SYNC (private GitHub gist, same token and gist as before) ================= */
 var SYNC_KEY='coc-sync', SYNC_FILE='coc-planner-sync-v2.json', syncTimer=null, syncBusy=false;
@@ -812,10 +733,10 @@ async function syncConnect(token){
 const ago=t=>{ if(!t) return 'not yet'; const s=(Date.now()-t)/1e3; return s<60?'just now':s<3600?Math.floor(s/60)+' min ago':Math.floor(s/3600)+'h ago'; };
 function renderSync(keepMsg){
   const c=syncCfg(), el=$('syncPad'), m=keepMsg&&$('syncMsg')?$('syncMsg').outerHTML:'<div class="msg" id="syncMsg"></div>';
-  if(c){ el.innerHTML=`<p><b style="color:var(--go)">On.</b> Connected to @${esc(c.user)} on GitHub. Last synced ${ago(c.last)}. Items, potions, started marks and pasted exports stay the same on your phone and Mac.</p>
-    <div class="row"><button class="btn" id="syncNow">Sync now</button><button class="btn" id="syncOff">Disconnect this device</button></div>${m}`; return; }
-  el.innerHTML=`<p>Keeps items, potions, started marks and pasted exports the same on every device, through a private gist on your GitHub. <a href="https://github.com/settings/tokens/new?scopes=gist&description=CoC%20Planner%20sync" target="_blank" rel="noopener" style="color:var(--go)">Make a token</a> with only <b>gist</b> ticked and no expiration, then paste it here on each device.</p>
-    <div class="row" style="flex-wrap:nowrap"><input id="syncTok" type="password" placeholder="ghp_…" autocomplete="off" style="flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px;font:400 13px var(--mono)"><button class="btn solid" id="syncGo">Connect</button></div>${m}`;
+  if(c){ el.innerHTML=`<p><b style="color:var(--teal)">On.</b> Connected to @${esc(c.user)} on GitHub. Last synced ${ago(c.last)}. Items, potions, started marks and pasted exports stay the same on your phone and Mac.</p>
+    <div class="acts2"><button class="btn" id="syncNow">Sync now</button><button class="btn" id="syncOff">Disconnect this device</button></div>${m}`; return; }
+  el.innerHTML=`<p>Keeps items, potions, started marks and pasted exports the same on every device, through a private gist on your GitHub. <a href="https://github.com/settings/tokens/new?scopes=gist&description=CoC%20Planner%20sync" target="_blank" rel="noopener" style="color:var(--amber)">Make a token</a> with only <b>gist</b> ticked and no expiration, then paste it here on each device.</p>
+    <div class="acts2" style="flex-wrap:nowrap"><input id="syncTok" class="tx" type="password" placeholder="ghp_…" autocomplete="off" style="flex:1;min-width:0"><button class="btn solid" id="syncGo">Connect</button></div>${m}`;
 }
 $('syncPad').addEventListener('click',async e=>{
   if(e.target.id==='syncGo'){ e.target.disabled=true; syncMsg('Connecting…'); try{ await syncConnect($('syncTok').value); }catch(err){ syncMsg(err.status===401?'That token didn\'t work. Copy it again.':err.message||'Couldn\'t connect.',true); } e.target.disabled=false; }
@@ -825,14 +746,14 @@ $('syncPad').addEventListener('click',async e=>{
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') syncPull().catch(()=>{}); else if(syncTimer) syncPush(true).catch(()=>{}); });
 
 /* ================= ACCOUNT SWITCH ================= */
-$('tag').textContent=A.tag; $('expIn').placeholder='{"tag":"'+A.tag+'", ...}';
+$('expIn').placeholder='{"tag":"'+A.tag+'", ...}';
 $('acct').innerHTML=ACCTS.map(x=>`<button data-acct="${x.key}" aria-pressed="${x===A}">${esc(x.label)}</button>`).join('');
 $('acct').addEventListener('click',e=>{ const b=e.target.closest('[data-acct]'); if(!b||b.dataset.acct===A.key) return; try{ localStorage.setItem('coc-acct',b.dataset.acct); }catch(err){} location.href='/coc'+(b.dataset.acct==='main'?'':'?a='+b.dataset.acct); });
 
 /* ================= GO ================= */
-function renderAll(){ schedule(); renderNow(); renderPlan(); renderMax(); }
+function renderAll(){ buildState(); renderTop(); LASTB=renderBuilders(); renderLab(); renderHero(LASTB); LASTMAX=renderMax(); }
 renderAll(); renderItems(); loadLoot(); renderSync(); syncPull().catch(()=>{});
-setInterval(renderNow,30e3); setInterval(()=>{ if(document.visibilityState==='visible') loadLoot(); },5*60e3);
+setInterval(renderAll,30e3); setInterval(()=>{ if(document.visibilityState==='visible') loadLoot(); },5*60e3);
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') renderAll(); });
 if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('/coc-sw.js',{scope:'/'}).catch(()=>{});
 </script>
